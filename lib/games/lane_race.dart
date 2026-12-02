@@ -23,157 +23,171 @@ const _ink = Color(0xFF2A2440);
 const _red = Color(0xFFFF4D4D);
 
 final Map<_Type, Sprite> _sprites = {
-  _Type.meeting: const Sprite([
-    '..k..........k..',
-    '.kVk........kVk.',
-    'oVVVVVVVVVVVVVVo',
-    'oVVVVVVVVVVVVVVo',
-    'oWWWWWWWWWWWWWWo',
-    'oWkkWkkWkkWkkWWo',
-    'oWWWWWWWWWWWWWWo',
-    'oWkkWkkWkkWkkWWo',
-    'oWWWWWWWWWWWWWWo',
-    'oWkkWkkWRRWkkWWo',
-    'oWWWWWWWRRWWWWWo',
-    'oWkkWkkWkkWkkWWo',
-    'oWWWWWWWWWWWWWWo',
-    'oooooooooooooooo',
-  ], {'o': _outline, 'k': _ink, 'V': Palette.violet, 'W': _paper, 'R': _red}),
-  _Type.exam: const Sprite([
-    '..oooooooooo....',
-    '..oWWWWWWWWoo...',
-    '..oWkkkkWWWoWo..',
-    '..oWWWWWWWWoooo.',
-    '..oWkkkkkkkWWWo.',
-    '..oWWWWWWWWWWWo.',
-    '..oWkkkkkkWWWWo.',
-    '..oWWWWWWRRRRWo.',
-    '..oWkkkkkRWWWWo.',
-    '..oWWWWWWRRRWWo.',
-    '..oWkkkkkRWWWWo.',
-    '..oWWWWWWRWWWWo.',
-    '..oWWWWWWWWWWWo.',
-    '..ooooooooooooo.',
-  ], {'o': _outline, 'k': _ink, 'W': _paper, 'R': _red}),
-  _Type.boss: const Sprite([
-    '............ooo.',
-    '...........oRRRo',
-    'oooooooooooRWRRo',
-    'oWWWWWWWWWWRWRRo',
-    'okWWWWWWWWWoRRo.',
-    'oWkWWWWWWWWkoo..',
-    'oWWkWWWWWWkWWWo.',
-    'oWWWkWWWWkWWWWo.',
-    'oWWWWkkkkWWWWWo.',
-    'oWWWWWWWWWWWWWo.',
-    'oWWWWWWWWWWWWWo.',
-    'ooooooooooooooo.',
-  ], {'o': _outline, 'k': _ink, 'W': Color(0xFFFFD9D9), 'R': _red}),
-  _Type.conge: const Sprite([
-    '...oooooo...',
-    '..oPPPPPPo..',
-    '.oPPgPgPPPo.',
-    'oPPgggggPPPo',
-    'oPgPPbPPgPPo',
-    'oPPPPbPPPPPo',
-    'oPPPPbPPPPPo',
-    'oPPPPbPPPPPo',
-    'oPPPyyyyPPPo',
-    '.oPPPPPPPPo.',
-    '..oPPPPPPo..',
-    '...oooooo...',
-  ], {'o': _outline, 'P': Palette.pink, 'g': Color(0xFF2FB67C), 'b': Color(0xFF6B3A1C), 'y': Palette.yellow}),
-  _Type.rtt: const Sprite([
-    'oooooooooooo',
-    'oCCCCCCCCCCo',
-    'oCWWCCCCWWCo',
-    'oCCCCCCCCCCo',
-    'oCCCCWWCCCCo',
-    'oCCCCWWCCCCo',
-    '.oCCCCCCCCo.',
-    '.oCCCCCCCCo.',
-    '..oCCCCCCo..',
-    '...oCCCCo...',
-    '....oooo....',
-  ], {'o': _outline, 'C': Palette.cyan, 'W': Colors.white}),
+  _Type.meeting: const Sprite(
+    [
+      '..k..........k..',
+      '.kVk........kVk.',
+      'oVVVVVVVVVVVVVVo',
+      'oVVVVVVVVVVVVVVo',
+      'oWWWWWWWWWWWWWWo',
+      'oWkkWkkWkkWkkWWo',
+      'oWWWWWWWWWWWWWWo',
+      'oWkkWkkWkkWkkWWo',
+      'oWWWWWWWWWWWWWWo',
+      'oWkkWkkWRRWkkWWo',
+      'oWWWWWWWRRWWWWWo',
+      'oWkkWkkWkkWkkWWo',
+      'oWWWWWWWWWWWWWWo',
+      'oooooooooooooooo',
+    ],
+    {'o': _outline, 'k': _ink, 'V': Palette.violet, 'W': _paper, 'R': _red},
+  ),
+  _Type.exam: const Sprite(
+    [
+      '..oooooooooo....',
+      '..oWWWWWWWWoo...',
+      '..oWkkkkWWWoWo..',
+      '..oWWWWWWWWoooo.',
+      '..oWkkkkkkkWWWo.',
+      '..oWWWWWWWWWWWo.',
+      '..oWkkkkkkWWWWo.',
+      '..oWWWWWWRRRRWo.',
+      '..oWkkkkkRWWWWo.',
+      '..oWWWWWWRRRWWo.',
+      '..oWkkkkkRWWWWo.',
+      '..oWWWWWWRWWWWo.',
+      '..oWWWWWWWWWWWo.',
+      '..ooooooooooooo.',
+    ],
+    {'o': _outline, 'k': _ink, 'W': _paper, 'R': _red},
+  ),
+  _Type.boss: const Sprite(
+    [
+      '............ooo.',
+      '...........oRRRo',
+      'oooooooooooRWRRo',
+      'oWWWWWWWWWWRWRRo',
+      'okWWWWWWWWWoRRo.',
+      'oWkWWWWWWWWkoo..',
+      'oWWkWWWWWWkWWWo.',
+      'oWWWkWWWWkWWWWo.',
+      'oWWWWkkkkWWWWWo.',
+      'oWWWWWWWWWWWWWo.',
+      'oWWWWWWWWWWWWWo.',
+      'ooooooooooooooo.',
+    ],
+    {'o': _outline, 'k': _ink, 'W': Color(0xFFFFD9D9), 'R': _red},
+  ),
+  _Type.conge: const Sprite(
+    [
+      '...oooooo...',
+      '..oPPPPPPo..',
+      '.oPPgPgPPPo.',
+      'oPPgggggPPPo',
+      'oPgPPbPPgPPo',
+      'oPPPPbPPPPPo',
+      'oPPPPbPPPPPo',
+      'oPPPPbPPPPPo',
+      'oPPPyyyyPPPo',
+      '.oPPPPPPPPo.',
+      '..oPPPPPPo..',
+      '...oooooo...',
+    ],
+    {'o': _outline, 'P': Palette.pink, 'g': Color(0xFF2FB67C), 'b': Color(0xFF6B3A1C), 'y': Palette.yellow},
+  ),
+  _Type.rtt: const Sprite(
+    [
+      'oooooooooooo',
+      'oCCCCCCCCCCo',
+      'oCWWCCCCWWCo',
+      'oCCCCCCCCCCo',
+      'oCCCCWWCCCCo',
+      'oCCCCWWCCCCo',
+      '.oCCCCCCCCo.',
+      '.oCCCCCCCCo.',
+      '..oCCCCCCo..',
+      '...oCCCCo...',
+      '....oooo....',
+    ],
+    {'o': _outline, 'C': Palette.cyan, 'W': Colors.white},
+  ),
 };
 
-const _palm = Sprite([
-  '...g...g....',
-  '..ggg.ggg...',
-  '.gggggggggg.',
-  'gggg.gg.gggg',
-  'gg...gg...gg',
-  'g....bb....g',
-  '.....bb.....',
-  '....bb......',
-  '....bb......',
-  '....bb......',
-  '.....bb.....',
-  '.....bb.....',
-  '......bb....',
-  '......bb....',
-  '.....bbbb...',
-], {'g': Color(0xFF3A1E66), 'b': Color(0xFF2A1450)});
+const _palm = Sprite(
+  [
+    '...g...g....',
+    '..ggg.ggg...',
+    '.gggggggggg.',
+    'gggg.gg.gggg',
+    'gg...gg...gg',
+    'g....bb....g',
+    '.....bb.....',
+    '....bb......',
+    '....bb......',
+    '....bb......',
+    '.....bb.....',
+    '.....bb.....',
+    '......bb....',
+    '......bb....',
+    '.....bbbb...',
+  ],
+  {'g': Color(0xFF3A1E66), 'b': Color(0xFF2A1450)},
+);
 
-const _heart = Sprite([
-  '.rr.rr.',
-  'rrrrrrr',
-  'rrrrrrr',
-  '.rrrrr.',
-  '..rrr..',
-  '...r...',
-], {'r': _red});
+const _heart = Sprite(['.rr.rr.', 'rrrrrrr', 'rrrrrrr', '.rrrrr.', '..rrr..', '...r...'], {'r': _red});
 
 /// Cabriolet vu de dessus, avec le conducteur (cheveux H, peau S).
-Sprite carSprite(Look? look) => Sprite(const [
-      '...oooooooooo...',
-      '..oYPPPPPPPPYo..',
-      '..oPPPPPPPPPPo..',
-      '..oPPPPPPPPPPo..',
-      '..oPGGGGGGGGPo..',
-      '.woPGGGGGGGGPow.',
-      '.woPPPPPPPPPPow.',
-      '.woPPHHHHHHPPow.',
-      '..oPPHHHHHHPPo..',
-      '..oPPHSSSSHPPo..',
-      '..oPPPSSSSPPPo..',
-      '..oPPppppppPPo..',
-      '..oPPPPPPPPPPo..',
-      '.woPOOOOOOOOPow.',
-      '.woPPPPPPPPPPow.',
-      '.woPPPPPPPPPPow.',
-      '..oRPPPPPPPPRo..',
-      '...oooooooooo...',
-    ], {
-      'o': _outline,
-      'P': Palette.pink,
-      'p': const Color(0xFFB8306E),
-      'O': Palette.orange,
-      'G': const Color(0xFF39E5FF),
-      'Y': Palette.yellow,
-      'R': _red,
-      'w': const Color(0xFF111111),
-      'H': look?.hairColor ?? const Color(0xFF2B1D14),
-      'S': look?.skin ?? const Color(0xFFF2C9A8),
-    });
+Sprite carSprite(Look? look) => Sprite(
+  const [
+    '...oooooooooo...',
+    '..oYPPPPPPPPYo..',
+    '..oPPPPPPPPPPo..',
+    '..oPPPPPPPPPPo..',
+    '..oPGGGGGGGGPo..',
+    '.woPGGGGGGGGPow.',
+    '.woPPPPPPPPPPow.',
+    '.woPPHHHHHHPPow.',
+    '..oPPHHHHHHPPo..',
+    '..oPPHSSSSHPPo..',
+    '..oPPPSSSSPPPo..',
+    '..oPPppppppPPo..',
+    '..oPPPPPPPPPPo..',
+    '.woPOOOOOOOOPow.',
+    '.woPPPPPPPPPPow.',
+    '.woPPPPPPPPPPow.',
+    '..oRPPPPPPPPRo..',
+    '...oooooooooo...',
+  ],
+  {
+    'o': _outline,
+    'P': Palette.pink,
+    'p': const Color(0xFFB8306E),
+    'O': Palette.orange,
+    'G': const Color(0xFF39E5FF),
+    'Y': Palette.yellow,
+    'R': _red,
+    'w': const Color(0xFF111111),
+    'H': look?.hairColor ?? const Color(0xFF2B1D14),
+    'S': look?.skin ?? const Color(0xFFF2C9A8),
+  },
+);
 
 extension on _Type {
   bool get bad => this == _Type.meeting || this == _Type.exam || this == _Type.boss;
   String get label => switch (this) {
-        _Type.meeting => 'RÉUNION',
-        _Type.exam => 'EXAM',
-        _Type.boss => 'MAIL BOSS',
-        _Type.conge => 'CONGÉ',
-        _Type.rtt => 'RTT',
-      };
+    _Type.meeting => 'RÉUNION',
+    _Type.exam => 'EXAM',
+    _Type.boss => 'MAIL BOSS',
+    _Type.conge => 'CONGÉ',
+    _Type.rtt => 'RTT',
+  };
   Color get color => switch (this) {
-        _Type.meeting => Palette.violet,
-        _Type.exam => Palette.orange,
-        _Type.boss => _red,
-        _Type.conge => Palette.pink,
-        _Type.rtt => Palette.cyan,
-      };
+    _Type.meeting => Palette.violet,
+    _Type.exam => Palette.orange,
+    _Type.boss => _red,
+    _Type.conge => Palette.pink,
+    _Type.rtt => Palette.cyan,
+  };
 }
 
 class _Thing {
@@ -386,22 +400,28 @@ class _LaneRaceGameState extends State<LaneRaceGame> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
-    final hud = Row(children: [
-      Expanded(child: HudChip(label: 'Score', value: '$_score', color: Palette.yellow)),
-      const SizedBox(width: 8),
-      Expanded(child: HudChip(label: 'Congés', value: '$_conges', color: Palette.pink)),
-      const SizedBox(width: 8),
-      Expanded(
-        child: HudChip(
-          label: 'Vies',
-          color: Palette.cyan,
-          child: Semantics(
-            label: '$_lives vies restantes${_shield ? ', bouclier actif' : ''}',
-            child: CustomPaint(painter: _LivesPainter(_lives, _shield)),
+    final hud = Row(
+      children: [
+        Expanded(
+          child: HudChip(label: 'Score', value: '$_score', color: Palette.yellow),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: HudChip(label: 'Congés', value: '$_conges', color: Palette.pink),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: HudChip(
+            label: 'Vies',
+            color: Palette.cyan,
+            child: Semantics(
+              label: '$_lives vies restantes${_shield ? ', bouclier actif' : ''}',
+              child: CustomPaint(painter: _LivesPainter(_lives, _shield)),
+            ),
           ),
         ),
-      ),
-    ]);
+      ],
+    );
 
     final shake = _g < _shakeUntil ? ((_t * 30).floor().isEven ? 4.0 : -4.0) : 0.0;
 
@@ -428,110 +448,140 @@ class _LaneRaceGameState extends State<LaneRaceGame> with SingleTickerProviderSt
           }
           return KeyEventResult.ignored;
         },
-        child: LayoutBuilder(builder: (context, c) {
-          _size = Size(c.maxWidth, c.maxHeight);
-          return Stack(children: [
-            Positioned.fill(
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTapDown: (d) => _steer(d.localPosition.dx < c.maxWidth / 2 ? -1 : 1),
-                onHorizontalDragEnd: (d) {
-                  final v = d.primaryVelocity ?? 0;
-                  if (v.abs() > 80) _steer(v < 0 ? -1 : 1);
-                },
-                child: ClipRect(
-                  child: Transform.translate(
-                    offset: Offset(shake, 0),
-                    child: CustomPaint(
-                      painter: _RacePainter(
-                        scroll: _scroll,
-                        road: _road,
-                        u: _u,
-                        car: _car,
-                        carRect: _carRect,
-                        things: [for (final o in _things) (o, _thingRect(o))],
-                        blink: _g < _invincibleUntil && (_t * 10).floor().isEven,
-                        shield: _shield,
-                        flash: _flash >= 0 && _g - _flash < .3,
+        child: LayoutBuilder(
+          builder: (context, c) {
+            _size = Size(c.maxWidth, c.maxHeight);
+            return Stack(
+              children: [
+                Positioned.fill(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapDown: (d) => _steer(d.localPosition.dx < c.maxWidth / 2 ? -1 : 1),
+                    onHorizontalDragEnd: (d) {
+                      final v = d.primaryVelocity ?? 0;
+                      if (v.abs() > 80) _steer(v < 0 ? -1 : 1);
+                    },
+                    child: ClipRect(
+                      child: Transform.translate(
+                        offset: Offset(shake, 0),
+                        child: CustomPaint(
+                          painter: _RacePainter(
+                            scroll: _scroll,
+                            road: _road,
+                            u: _u,
+                            car: _car,
+                            carRect: _carRect,
+                            things: [for (final o in _things) (o, _thingRect(o))],
+                            blink: _g < _invincibleUntil && (_t * 10).floor().isEven,
+                            shield: _shield,
+                            flash: _flash >= 0 && _g - _flash < .3,
+                          ),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ),
-            for (final p in _pops)
-              Positioned(
-                left: p.x - 100,
-                width: 200,
-                top: p.y - 30 - ((_t - p.born) * 10).floor() * 6,
-                child: IgnorePointer(child: Text(px(p.text), textAlign: TextAlign.center, style: pixelTitle(12, color: p.color))),
-              ),
-            if (_phase == _Phase.countdown || (_phase == _Phase.playing && _g < .6)) CountdownText(remaining: _countdown - _t),
-            if (_phase == _Phase.playing && _sign != null && _t - _sign!.born < 2.6) LoreBanner(text: _sign!.text, sign: true),
-            if (_phase == _Phase.story) StoryOverlay(title: 'ROUTE DES CONGÉS', lines: kStories[Games.race]!, onDone: _storyDone),
-            if (_phase == _Phase.intro) _intro(),
-            if (_phase == _Phase.over)
-              Positioned.fill(
-                child: GameOverPanel(
-                  state: widget.state,
-                  game: Games.race,
-                  score: _score,
-                  rank: _rank,
-                  detail: '$_conges jour${_conges > 1 ? 's' : ''} de congé ramassé${_conges > 1 ? 's' : ''}, '
-                      '$_dodged obstacle${_dodged > 1 ? 's' : ''} esquivé${_dodged > 1 ? 's' : ''}.',
-                  epilogue: raceEpilogue(_score),
-                  onReplay: _start,
-                ),
-              ),
-          ]);
-        }),
+                for (final p in _pops)
+                  Positioned(
+                    left: p.x - 100,
+                    width: 200,
+                    top: p.y - 30 - ((_t - p.born) * 10).floor() * 6,
+                    child: IgnorePointer(
+                      child: Text(
+                        px(p.text),
+                        textAlign: TextAlign.center,
+                        style: pixelTitle(12, color: p.color),
+                      ),
+                    ),
+                  ),
+                if (_phase == _Phase.countdown || (_phase == _Phase.playing && _g < .6)) CountdownText(remaining: _countdown - _t),
+                if (_phase == _Phase.playing && _sign != null && _t - _sign!.born < 2.6) LoreBanner(text: _sign!.text, sign: true),
+                if (_phase == _Phase.story) StoryOverlay(title: 'ROUTE DES CONGÉS', lines: kStories[Games.race]!, onDone: _storyDone),
+                if (_phase == _Phase.intro) _intro(),
+                if (_phase == _Phase.over)
+                  Positioned.fill(
+                    child: GameOverPanel(
+                      state: widget.state,
+                      game: Games.race,
+                      score: _score,
+                      rank: _rank,
+                      detail:
+                          '$_conges jour${_conges > 1 ? 's' : ''} de congé ramassé${_conges > 1 ? 's' : ''}, '
+                          '$_dodged obstacle${_dodged > 1 ? 's' : ''} esquivé${_dodged > 1 ? 's' : ''}.',
+                      epilogue: raceEpilogue(_score),
+                      onReplay: _start,
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
 
   Widget _intro() => Positioned.fill(
-        child: Container(
-          color: Colors.black.withValues(alpha: .75),
-          alignment: Alignment.center,
-          padding: const EdgeInsets.all(20),
-          child: SingleChildScrollView(
-            child: PixelBox(
-              border: Palette.pink,
-              padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Text('DIRECTION LA PLAGE', textAlign: TextAlign.center, style: pixelTitle(10, color: Palette.cyan)),
-                const SizedBox(height: 8),
-                Text('ROUTE DES\nCONGES', textAlign: TextAlign.center, style: pixelTitle(18)),
-                const SizedBox(height: 14),
-                SizedBox(width: 64, height: 72, child: CustomPaint(painter: _SpriteBox(_car))),
-                const SizedBox(height: 12),
-                for (final (type, text) in [
-                  (_Type.conge, 'Ramasse les jours de congé : +50 chacun.'),
-                  (_Type.rtt, 'Un RTT te protège du prochain obstacle.'),
-                  (_Type.meeting, 'Esquive réunions, exams et mails du boss.'),
-                ])
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 3),
-                    child: Row(children: [
+    child: Container(
+      color: Colors.black.withValues(alpha: .75),
+      alignment: Alignment.center,
+      padding: const EdgeInsets.all(20),
+      child: SingleChildScrollView(
+        child: PixelBox(
+          border: Palette.pink,
+          padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'DIRECTION LA PLAGE',
+                textAlign: TextAlign.center,
+                style: pixelTitle(10, color: Palette.cyan),
+              ),
+              const SizedBox(height: 8),
+              Text('ROUTE DES\nCONGES', textAlign: TextAlign.center, style: pixelTitle(18)),
+              const SizedBox(height: 14),
+              SizedBox(width: 64, height: 72, child: CustomPaint(painter: _SpriteBox(_car))),
+              const SizedBox(height: 12),
+              for (final (type, text) in [
+                (_Type.conge, 'Ramasse les jours de congé : +50 chacun.'),
+                (_Type.rtt, 'Un RTT te protège du prochain obstacle.'),
+                (_Type.meeting, 'Esquive réunions, exams et mails du boss.'),
+              ])
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  child: Row(
+                    children: [
                       SizedBox(width: 32, height: 32, child: CustomPaint(painter: _SpriteBox(_sprites[type]!))),
                       const SizedBox(width: 10),
                       Expanded(child: Text(text, style: pixelBody(21))),
-                    ]),
+                    ],
                   ),
-                const SizedBox(height: 6),
-                Text("Téléphone : touche à gauche ou à droite.\nOrdinateur : flèches gauche / droite.",
-                    textAlign: TextAlign.center, style: pixelBody(19, color: const Color(0xFFC9B8E6))),
-                const SizedBox(height: 16),
-                Row(children: [
-                  Expanded(child: PixelButton(label: 'HISTOIRE', color: const Color(0xFF9A8CB8), onPressed: () => setState(() => _phase = _Phase.story))),
+                ),
+              const SizedBox(height: 6),
+              Text(
+                "Téléphone : touche à gauche ou à droite.\nOrdinateur : flèches gauche / droite.",
+                textAlign: TextAlign.center,
+                style: pixelBody(19, color: const Color(0xFFC9B8E6)),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: PixelButton(label: 'HISTOIRE', color: const Color(0xFF9A8CB8), onPressed: () => setState(() => _phase = _Phase.story)),
+                  ),
                   const SizedBox(width: 10),
-                  Expanded(flex: 2, child: PixelButton(label: 'DÉMARRER', autofocus: true, onPressed: _start)),
-                ]),
-              ]),
-            ),
+                  Expanded(
+                    flex: 2,
+                    child: PixelButton(label: 'DÉMARRER', autofocus: true, onPressed: _start),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Dessine un sprite centré dans sa boîte, au plus grand pixel entier possible.

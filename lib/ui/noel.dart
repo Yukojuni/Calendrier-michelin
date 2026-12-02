@@ -90,7 +90,10 @@ class _GarlandState extends State<Garland> with SingleTickerProviderStateMixin {
     return IgnorePointer(
       child: SizedBox(
         height: widget.height,
-        child: AnimatedBuilder(animation: _c, builder: (context, _) => CustomPaint(painter: _GarlandPainter(_c.value), size: Size.infinite)),
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (context, _) => CustomPaint(painter: _GarlandPainter(_c.value), size: Size.infinite),
+        ),
       ),
     );
   }
@@ -109,10 +112,13 @@ class _GarlandPainter extends CustomPainter {
       ..moveTo(-10, 6)
       ..quadraticBezierTo(w * .25, 44, w * .5, 18)
       ..quadraticBezierTo(w * .75, -6, w + 10, 8);
-    canvas.drawPath(wire, Paint()
-      ..color = Palette.pine
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3);
+    canvas.drawPath(
+      wire,
+      Paint()
+        ..color = Palette.pine
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3,
+    );
     final n = max(5, (w / 56).floor());
     for (var i = 0; i < n; i++) {
       final x = (i + .5) * w / n;
@@ -122,11 +128,17 @@ class _GarlandPainter extends CustomPainter {
       canvas.save();
       canvas.translate(x, top);
       canvas.rotate(angle);
-      canvas.drawLine(Offset.zero, Offset(0, string), Paint()
-        ..color = Palette.gold
-        ..strokeWidth = 2);
-      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(0, string + 2), width: 6, height: 5), const Radius.circular(2)),
-          Paint()..color = Palette.gold);
+      canvas.drawLine(
+        Offset.zero,
+        Offset(0, string),
+        Paint()
+          ..color = Palette.gold
+          ..strokeWidth = 2,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(0, string + 2), width: 6, height: 5), const Radius.circular(2)),
+        Paint()..color = Palette.gold,
+      );
       final c = Offset(0, string + 15);
       canvas.drawCircle(c, 11, Paint()..color = _colors[i % _colors.length]);
       canvas.drawCircle(c.translate(-3, -3), 4, Paint()..color = Colors.white.withValues(alpha: .25));
@@ -186,7 +198,15 @@ class _HatPainter extends CustomPainter {
 
 /// Photo ronde avec un bonnet de Père Noël, et le prénom dessous.
 class SantaAvatar extends StatelessWidget {
-  const SantaAvatar(this.person, {super.key, this.size = 50, this.ring = Palette.night, this.hat = Palette.red, this.showName = true, this.nameColor});
+  const SantaAvatar(
+    this.person, {
+    super.key,
+    this.size = 50,
+    this.ring = Palette.night,
+    this.hat = Palette.red,
+    this.showName = true,
+    this.nameColor,
+  });
 
   final Person person;
   final double size;
@@ -197,32 +217,54 @@ class SantaAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final photo = person.photo;
-    return Column(mainAxisSize: MainAxisSize.min, children: [
-      SizedBox(
-        width: size + 8,
-        height: size + 10,
-        child: Stack(clipBehavior: Clip.none, children: [
-          Positioned(
-            left: 4,
-            top: 10,
-            child: Container(
-              width: size,
-              height: size,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: ring, width: 3), color: Palette.creamDim),
-              child: photo == null
-                  ? Center(child: Text(person.initial, style: display(size * .4, color: Palette.night)))
-                  : Image.asset(photo, fit: BoxFit.cover),
-            ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          width: size + 8,
+          height: size + 10,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned(
+                left: 4,
+                top: 10,
+                child: Container(
+                  width: size,
+                  height: size,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: ring, width: 3),
+                    color: Palette.creamDim,
+                  ),
+                  child: photo == null
+                      ? Center(
+                          child: Text(person.initial, style: display(size * .4, color: Palette.night)),
+                        )
+                      : Image.asset(photo, fit: BoxFit.cover),
+                ),
+              ),
+              Positioned(
+                left: -4,
+                top: -6,
+                child: Transform.rotate(
+                  angle: -.3,
+                  child: SantaHat(width: size * .8, color: hat),
+                ),
+              ),
+            ],
           ),
-          Positioned(left: -4, top: -6, child: Transform.rotate(angle: -.3, child: SantaHat(width: size * .8, color: hat))),
-        ]),
-      ),
-      if (showName) ...[
-        const SizedBox(height: 3),
-        Text(person.name, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: nameColor ?? Palette.cocoa)),
+        ),
+        if (showName) ...[
+          const SizedBox(height: 3),
+          Text(
+            person.name,
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: nameColor ?? Palette.cocoa),
+          ),
+        ],
       ],
-    ]);
+    );
   }
 }
 
@@ -237,11 +279,11 @@ class Sticker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Transform.rotate(
-        angle: angle,
-        child: Container(
-          padding: EdgeInsets.fromLTRB(size * .28, size * .02, size * .28, size * .14),
-          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
-          child: Text(text, style: display(size, color: ink)),
-        ),
-      );
+    angle: angle,
+    child: Container(
+      padding: EdgeInsets.fromLTRB(size * .28, size * .02, size * .28, size * .14),
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
+      child: Text(text, style: display(size, color: ink)),
+    ),
+  );
 }

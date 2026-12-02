@@ -153,7 +153,10 @@ class _CatchQuentinGameState extends State<CatchQuentinGame> with SingleTickerPr
   }
 
   void _spawn(double g, double d) {
-    final free = [for (var k = 0; k < _windows; k++) if (_slots[k] == null) k];
+    final free = [
+      for (var k = 0; k < _windows; k++)
+        if (_slots[k] == null) k,
+    ];
     if (free.isEmpty) return;
     final k = free[_random.nextInt(free.length)];
     final roll = _random.nextDouble();
@@ -203,13 +206,21 @@ class _CatchQuentinGameState extends State<CatchQuentinGame> with SingleTickerPr
   @override
   Widget build(BuildContext context) {
     final left = (_duration - max(0, _g)).clamp(0, _duration);
-    final hud = Row(children: [
-      Expanded(child: HudChip(label: 'Score', value: '$_score', color: Palette.yellow)),
-      const SizedBox(width: 8),
-      Expanded(child: HudChip(label: 'Temps', value: '${left.ceil()}', color: Palette.cyan)),
-      const SizedBox(width: 8),
-      Expanded(child: HudChip(label: 'Combo', value: 'x$_multiplier', color: Palette.pink)),
-    ]);
+    final hud = Row(
+      children: [
+        Expanded(
+          child: HudChip(label: 'Score', value: '$_score', color: Palette.yellow),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: HudChip(label: 'Temps', value: '${left.ceil()}', color: Palette.cyan),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: HudChip(label: 'Combo', value: 'x$_multiplier', color: Palette.pink),
+        ),
+      ],
+    );
 
     // Secousse par pas de 4 px, pour rester dans le style.
     final shake = _g < _shakeUntil ? ((_t * 30).floor().isEven ? 4.0 : -4.0) : 0.0;
@@ -217,86 +228,105 @@ class _CatchQuentinGameState extends State<CatchQuentinGame> with SingleTickerPr
     return GameScaffold(
       title: 'ATTRAPE QUENTIN',
       hud: hud,
-      child: Stack(children: [
-        Positioned.fill(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            child: Transform.translate(offset: Offset(shake, 0), child: _building()),
-          ),
-        ),
-        if (_phase == _Phase.countdown || (_phase == _Phase.playing && _g < .6)) CountdownText(remaining: _countdown - _t),
-        if (_phase == _Phase.playing && _radio != null && _t - _radio!.born < 2.8)
-          LoreBanner(text: _radio!.text, speaker: _radio!.speaker),
-        if (_phase == _Phase.story) StoryOverlay(title: 'ATTRAPE QUENTIN', lines: kStories[Games.catchQuentin]!, onDone: _storyDone),
-        if (_phase == _Phase.intro) _intro(),
-        if (_phase == _Phase.over)
+      child: Stack(
+        children: [
           Positioned.fill(
-            child: GameOverPanel(
-              state: widget.state,
-              game: Games.catchQuentin,
-              score: _score,
-              rank: _rank,
-              detail: '$_caught Quentin raccompagné${_caught > 1 ? 's' : ''}, $_escaped échappé${_escaped > 1 ? 's' : ''}, '
-                  '$_wrong collègue${_wrong > 1 ? 's' : ''} dérangé${_wrong > 1 ? 's' : ''} par erreur.',
-              epilogue: catchEpilogue(_score),
-              onReplay: _start,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: Transform.translate(offset: Offset(shake, 0), child: _building()),
             ),
           ),
-      ]),
+          if (_phase == _Phase.countdown || (_phase == _Phase.playing && _g < .6)) CountdownText(remaining: _countdown - _t),
+          if (_phase == _Phase.playing && _radio != null && _t - _radio!.born < 2.8) LoreBanner(text: _radio!.text, speaker: _radio!.speaker),
+          if (_phase == _Phase.story) StoryOverlay(title: 'ATTRAPE QUENTIN', lines: kStories[Games.catchQuentin]!, onDone: _storyDone),
+          if (_phase == _Phase.intro) _intro(),
+          if (_phase == _Phase.over)
+            Positioned.fill(
+              child: GameOverPanel(
+                state: widget.state,
+                game: Games.catchQuentin,
+                score: _score,
+                rank: _rank,
+                detail:
+                    '$_caught Quentin raccompagné${_caught > 1 ? 's' : ''}, $_escaped échappé${_escaped > 1 ? 's' : ''}, '
+                    '$_wrong collègue${_wrong > 1 ? 's' : ''} dérangé${_wrong > 1 ? 's' : ''} par erreur.',
+                epilogue: catchEpilogue(_score),
+                onReplay: _start,
+              ),
+            ),
+        ],
+      ),
     );
   }
 
   Widget _building() => CustomPaint(
-        painter: _FacadePainter(),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
-          child: Column(children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(color: Colors.black, border: Border.all(color: Palette.cyan, width: 3)),
-              child: Text('MICHELIN ROANNE', style: pixelTitle(11, color: Palette.cyan)),
+    painter: _FacadePainter(),
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.black,
+              border: Border.all(color: Palette.cyan, width: 3),
             ),
-            const SizedBox(height: 12),
-            Expanded(
-              child: LayoutBuilder(builder: (context, c) {
+            child: Text('MICHELIN ROANNE', style: pixelTitle(11, color: Palette.cyan)),
+          ),
+          const SizedBox(height: 12),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, c) {
                 const gap = 12.0;
                 final w = (c.maxWidth - 2 * gap) / 3;
                 final h = min((c.maxHeight - 2 * gap) / 3, w * 1.1);
                 final top0 = (c.maxHeight - (3 * h + 2 * gap)) / 2;
-                return Stack(clipBehavior: Clip.none, children: [
-                  for (var k = 0; k < _windows; k++)
-                    Positioned(
-                      left: (k % 3) * (w + gap),
-                      top: top0 + (k ~/ 3) * (h + gap),
-                      width: w,
-                      height: h,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTapDown: (_) => _tap(k),
-                        child: CustomPaint(painter: _WindowPainter(_windowState(k))),
+                return Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    for (var k = 0; k < _windows; k++)
+                      Positioned(
+                        left: (k % 3) * (w + gap),
+                        top: top0 + (k ~/ 3) * (h + gap),
+                        width: w,
+                        height: h,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTapDown: (_) => _tap(k),
+                          child: CustomPaint(painter: _WindowPainter(_windowState(k))),
+                        ),
                       ),
-                    ),
-                  for (final f in _floaters)
-                    Positioned(
-                      left: (f.slot % 3) * (w + gap) - 30,
-                      width: w + 60,
-                      top: top0 + (f.slot ~/ 3) * (h + gap) + h * .25 - ((_g - f.born) * 10).floor() * 6,
-                      child: IgnorePointer(
-                        child: Text(px(f.text), textAlign: TextAlign.center, style: pixelTitle(12, color: f.color)),
+                    for (final f in _floaters)
+                      Positioned(
+                        left: (f.slot % 3) * (w + gap) - 30,
+                        width: w + 60,
+                        top: top0 + (f.slot ~/ 3) * (h + gap) + h * .25 - ((_g - f.born) * 10).floor() * 6,
+                        child: IgnorePointer(
+                          child: Text(
+                            px(f.text),
+                            textAlign: TextAlign.center,
+                            style: pixelTitle(12, color: f.color),
+                          ),
+                        ),
                       ),
-                    ),
-                ]);
-              }),
+                  ],
+                );
+              },
             ),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(color: Colors.black, border: Border.all(color: const Color(0xFF3BE37A), width: 3)),
-              child: Text('SORTIE ->', style: pixelTitle(10, color: const Color(0xFF3BE37A))),
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.black,
+              border: Border.all(color: const Color(0xFF3BE37A), width: 3),
             ),
-          ]),
-        ),
-      );
+            child: Text('SORTIE ->', style: pixelTitle(10, color: const Color(0xFF3BE37A))),
+          ),
+        ],
+      ),
+    ),
+  );
 
   _WindowState _windowState(int k) {
     final s = _slots[k];
@@ -314,44 +344,60 @@ class _CatchQuentinGameState extends State<CatchQuentinGame> with SingleTickerPr
   }
 
   Widget _intro() => Positioned.fill(
-        child: Container(
-          color: Colors.black.withValues(alpha: .75),
-          alignment: Alignment.center,
-          padding: const EdgeInsets.all(20),
-          child: SingleChildScrollView(
-            child: PixelBox(
-              border: Palette.cyan,
-              padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Text('MISSION', style: pixelTitle(12, color: Palette.cyan)),
-                const SizedBox(height: 8),
-                Text('SORS QUENTIN\nDE LA SIESTE', textAlign: TextAlign.center, style: pixelTitle(18)),
-                const SizedBox(height: 16),
-                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+    child: Container(
+      color: Colors.black.withValues(alpha: .75),
+      alignment: Alignment.center,
+      padding: const EdgeInsets.all(20),
+      child: SingleChildScrollView(
+        child: PixelBox(
+          border: Palette.cyan,
+          padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('MISSION', style: pixelTitle(12, color: Palette.cyan)),
+              const SizedBox(height: 8),
+              Text('SORS QUENTIN\nDE LA SIESTE', textAlign: TextAlign.center, style: pixelTitle(18)),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
                   Container(
                     padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(color: const Color(0xFF2A1450), border: Border.all(color: Palette.yellow, width: 3)),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF2A1450),
+                      border: Border.all(color: Palette.yellow, width: 3),
+                    ),
                     child: const PixelAvatar('Quentin', size: 80),
                   ),
                   const SizedBox(width: 14),
                   Text('TA\nCIBLE', style: pixelTitle(14, color: Palette.yellow)),
-                ]),
-                const SizedBox(height: 16),
-                const _Rule(color: Palette.yellow, text: 'Touche Quentin quand il apparaît : +10 points.'),
-                const _Rule(color: Palette.pink, text: 'Enchaîne sans le rater : combo jusqu\'à x5.'),
-                const _Rule(color: Palette.cyan, text: 'Quentin à couronne : jackpot de 50 points.'),
-                const _Rule(color: _red, text: 'Ne touche pas les collègues : -15 et combo perdu.'),
-                const SizedBox(height: 16),
-                Row(children: [
-                  Expanded(child: PixelButton(label: 'HISTOIRE', color: const Color(0xFF9A8CB8), onPressed: () => setState(() => _phase = _Phase.story))),
+                ],
+              ),
+              const SizedBox(height: 16),
+              const _Rule(color: Palette.yellow, text: 'Touche Quentin quand il apparaît : +10 points.'),
+              const _Rule(color: Palette.pink, text: 'Enchaîne sans le rater : combo jusqu\'à x5.'),
+              const _Rule(color: Palette.cyan, text: 'Quentin à couronne : jackpot de 50 points.'),
+              const _Rule(color: _red, text: 'Ne touche pas les collègues : -15 et combo perdu.'),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: PixelButton(label: 'HISTOIRE', color: const Color(0xFF9A8CB8), onPressed: () => setState(() => _phase = _Phase.story)),
+                  ),
                   const SizedBox(width: 10),
-                  Expanded(flex: 2, child: PixelButton(label: 'JOUER  30 S', autofocus: true, onPressed: _start)),
-                ]),
-              ]),
-            ),
+                  Expanded(
+                    flex: 2,
+                    child: PixelButton(label: 'JOUER  30 S', autofocus: true, onPressed: _start),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class _Rule extends StatelessWidget {
@@ -362,13 +408,19 @@ class _Rule extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 2),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(padding: const EdgeInsets.only(top: 6), child: Container(width: 8, height: 8, color: color)),
-          const SizedBox(width: 10),
-          Expanded(child: Text(text, style: pixelBody(21))),
-        ]),
-      );
+    padding: const EdgeInsets.symmetric(vertical: 2),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Container(width: 8, height: 8, color: color),
+        ),
+        const SizedBox(width: 10),
+        Expanded(child: Text(text, style: pixelBody(21))),
+      ],
+    ),
+  );
 }
 
 class _WindowState {
@@ -415,7 +467,12 @@ class _WindowPainter extends CustomPainter {
       final x = ((inner.center.dx - spriteW / 2) / unit).round() * unit;
       final hidden = ((1 - s.rise) * spriteH / unit).round() * unit;
       final y = inner.bottom - spriteH + hidden + unit;
-      sprite.paint(canvas, Offset(x, y), unit, override: s.golden ? const {'T': Palette.yellow, 't': Color(0xFFC9A227), 'C': Color(0xFFFFF1A8)} : null);
+      sprite.paint(
+        canvas,
+        Offset(x, y),
+        unit,
+        override: s.golden ? const {'T': Palette.yellow, 't': Color(0xFFC9A227), 'C': Color(0xFFFFF1A8)} : null,
+      );
       if (s.golden) crownSprite.paint(canvas, Offset(x + 3.5 * unit, y - 3 * unit), unit);
       if (s.hit != null) {
         // Grand X rouge (collègue) ou étoile jaune (Quentin attrapé).

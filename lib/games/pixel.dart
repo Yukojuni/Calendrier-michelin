@@ -18,11 +18,11 @@ String px(String s) {
 
 /// Titres, chiffres et petites étiquettes (police 8 bits).
 TextStyle pixelTitle(double size, {Color color = Colors.white}) => GoogleFonts.pressStart2p(
-      fontSize: size,
-      color: color,
-      height: 1.35,
-      shadows: const [Shadow(color: Colors.black, offset: Offset(2, 2))],
-    );
+  fontSize: size,
+  color: color,
+  height: 1.35,
+  shadows: const [Shadow(color: Colors.black, offset: Offset(2, 2))],
+);
 
 /// Texte courant, plus lisible.
 TextStyle pixelBody(double size, {Color color = Colors.white}) => GoogleFonts.vt323(fontSize: size, color: color, height: 1.1);
@@ -278,8 +278,10 @@ Color _shade(Color c, double amount) => Color.lerp(c, Colors.black, amount)!;
 Color _light(Color c, double amount) => Color.lerp(c, Colors.white, amount)!;
 
 /// Sprite du personnage d'une personne (16 × 18 : tête et épaules).
-Sprite personSprite(String name) {
-  final look = kLooks[name] ?? kLooks['Tom']!;
+Sprite personSprite(String name) => lookSprite(kLooks[name] ?? kLooks['Tom']!);
+
+/// Sprite (16 × 18) d'un personnage décrit par son apparence.
+Sprite lookSprite(Look look) {
   final layers = <List<String>>[
     _base,
     _pad(_top[look.top]!),
@@ -304,13 +306,7 @@ Sprite personSprite(String name) {
 }
 
 /// Couronne posée au-dessus d'un personnage (Quentin doré).
-const crownSprite = Sprite([
-  '.y..y..y.',
-  '.yy.y.yy.',
-  'yyyyyyyyy',
-  'yrryyyrry',
-  'yyyyyyyyy',
-], {'y': Palette.yellow, 'r': Palette.pink});
+const crownSprite = Sprite(['.y..y..y.', '.yy.y.yy.', 'yyyyyyyyy', 'yrryyyrry', 'yyyyyyyyy'], {'y': Palette.yellow, 'r': Palette.pink});
 
 /// Avatar pixel d'une personne, affiché net à n'importe quelle taille.
 class PixelAvatar extends StatelessWidget {
@@ -322,10 +318,10 @@ class PixelAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        width: size,
-        height: size * 18 / 16,
-        child: CustomPaint(painter: _SpritePainter(personSprite(name), background)),
-      );
+    width: size,
+    height: size * 18 / 16,
+    child: CustomPaint(painter: _SpritePainter(personSprite(name), background)),
+  );
 }
 
 class _SpritePainter extends CustomPainter {
@@ -359,14 +355,14 @@ class PixelBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: padding,
-        decoration: BoxDecoration(
-          color: color,
-          border: Border.all(color: border, width: 4),
-          boxShadow: const [BoxShadow(color: Colors.black, offset: Offset(6, 6))],
-        ),
-        child: child,
-      );
+    padding: padding,
+    decoration: BoxDecoration(
+      color: color,
+      border: Border.all(color: border, width: 4),
+      boxShadow: const [BoxShadow(color: Colors.black, offset: Offset(6, 6))],
+    ),
+    child: child,
+  );
 }
 
 /// Bouton au style pixel.
@@ -380,21 +376,25 @@ class PixelButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-        color: Colors.transparent,
-        child: InkWell(
-          autofocus: autofocus,
-          onTap: onPressed,
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 48),
-            alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            decoration: BoxDecoration(
-              color: color,
-              border: Border.all(color: Colors.black, width: 3),
-              boxShadow: [BoxShadow(color: _shade(color, .5), offset: const Offset(0, 4))],
-            ),
-            child: Text(px(label), textAlign: TextAlign.center, style: pixelTitle(12, color: Palette.night).copyWith(shadows: const [])),
-          ),
+    color: Colors.transparent,
+    child: InkWell(
+      autofocus: autofocus,
+      onTap: onPressed,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 48),
+        alignment: Alignment.center,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: color,
+          border: Border.all(color: Colors.black, width: 3),
+          boxShadow: [BoxShadow(color: _shade(color, .5), offset: const Offset(0, 4))],
         ),
-      );
+        child: Text(
+          px(label),
+          textAlign: TextAlign.center,
+          style: pixelTitle(12, color: Palette.night).copyWith(shadows: const []),
+        ),
+      ),
+    ),
+  );
 }

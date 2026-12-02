@@ -37,9 +37,9 @@ class Eyebrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text.toUpperCase(),
-        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, letterSpacing: 1, color: color ?? context.pal.muted),
-      );
+    text.toUpperCase(),
+    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, letterSpacing: 1, color: color ?? context.pal.muted),
+  );
 }
 
 /// Photo de profil ronde, ou initiale sur fond coloré.
@@ -96,10 +96,10 @@ class StatusDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(round ? size : 3)),
-      );
+    width: size,
+    height: size,
+    decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(round ? size : 3)),
+  );
 }
 
 /// Motif hachuré des jours fériés.

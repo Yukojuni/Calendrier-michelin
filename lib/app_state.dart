@@ -16,17 +16,18 @@ class AppState extends ChangeNotifier {
     final saved = _prefs.getString(_meKey);
     if (saved != null && kPeople.any((p) => p.name == saved)) me = saved;
     final current = today.substring(0, 7);
-    month = kMonths.contains(current)
-        ? current
-        : (today.compareTo(kDates.first) < 0 ? kMonths.first : kMonths.last);
-    _sub = store.watch().listen((data) {
-      overrides = data;
-      offline = false;
-      notifyListeners();
-    }, onError: (Object _) {
-      offline = true;
-      notifyListeners();
-    });
+    month = kMonths.contains(current) ? current : (today.compareTo(kDates.first) < 0 ? kMonths.first : kMonths.last);
+    _sub = store.watch().listen(
+      (data) {
+        overrides = data;
+        offline = false;
+        notifyListeners();
+      },
+      onError: (Object _) {
+        offline = true;
+        notifyListeners();
+      },
+    );
   }
 
   static const _meKey = 'gdc-me';
@@ -130,10 +131,7 @@ class AppState extends ChangeNotifier {
   List<Absence> get myAbsences {
     final i = meIndex;
     if (i < 0) return const [];
-    return overrides.values
-        .where((a) => a.person == me && !kLocked.contains(baseCode(a.date, i)))
-        .toList()
-      ..sort((a, b) => a.date.compareTo(b.date));
+    return overrides.values.where((a) => a.person == me && !kLocked.contains(baseCode(a.date, i))).toList()..sort((a, b) => a.date.compareTo(b.date));
   }
 
   @override

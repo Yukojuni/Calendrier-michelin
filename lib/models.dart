@@ -41,18 +41,11 @@ class Person {
 }
 
 /// Identifiant stable d'une modification (une personne, un jour).
-String absenceId(String date, String person) =>
-    '${date}_${person.replaceAll(RegExp(r'[^A-Za-z0-9-]'), '')}';
+String absenceId(String date, String person) => '${date}_${person.replaceAll(RegExp(r'[^A-Za-z0-9-]'), '')}';
 
 /// Une journée modifiée par quelqu'un (congé, télétravail ou retour au bureau).
 class Absence {
-  const Absence({
-    required this.date,
-    required this.person,
-    required this.kind,
-    this.note = '',
-    required this.updatedAt,
-  });
+  const Absence({required this.date, required this.person, required this.kind, this.note = '', required this.updatedAt});
 
   /// Date au format AAAA-MM-JJ.
   final String date;
@@ -63,13 +56,7 @@ class Absence {
 
   String get id => absenceId(date, person);
 
-  Map<String, Object?> toJson() => {
-        'date': date,
-        'person': person,
-        'kind': kind.name,
-        'note': note,
-        'updatedAt': updatedAt.toIso8601String(),
-      };
+  Map<String, Object?> toJson() => {'date': date, 'person': person, 'kind': kind.name, 'note': note, 'updatedAt': updatedAt.toIso8601String()};
 
   static Absence? fromJson(Map<String, Object?> json) {
     final date = json['date'], person = json['person'];

@@ -2,15 +2,7 @@
 // Une lettre par personne et par jour, dans l'ordre de kPeopleRaw :
 // E entreprise, S école, X examen, C cours, F férié, T TT/congé, K congé, t télétravail, - pas dans l'équipe.
 
-const List<String> kPeopleRaw = [
-  "Opaline (ISCOM)",
-  "Jenny (ISTP)",
-  "Samuel (ISTP)",
-  "Lucas (YNOV)",
-  "Tom (YNOV)",
-  "Romain (MBS)",
-  "Quentin (Stage)",
-];
+const List<String> kPeopleRaw = ["Opaline (ISCOM)", "Jenny (ISTP)", "Samuel (ISTP)", "Lucas (YNOV)", "Tom (YNOV)", "Romain (MBS)", "Quentin (Stage)"];
 
 const Map<String, String> kDays = {
   '2026-11-02': 'EEESSSE',
