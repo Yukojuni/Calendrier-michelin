@@ -78,13 +78,13 @@ class Palette extends ThemeExtension<Palette> {
 
   /// Couleur d'un statut du planning.
   Color status(String code) => switch (code) {
-    'E' => ent,
-    'S' || 'X' || 'C' => eco,
-    'K' => cge,
-    't' || 'T' => tt,
-    'F' => fer,
-    _ => Colors.transparent,
-  };
+        'E' => ent,
+        'S' || 'X' || 'C' => eco,
+        'K' => cge,
+        't' || 'T' => tt,
+        'F' => fer,
+        _ => Colors.transparent,
+      };
 
   @override
   Palette copyWith() => this;

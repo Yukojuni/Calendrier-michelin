@@ -135,10 +135,7 @@ class _GameTile extends StatelessWidget {
               width: 56,
               height: 56,
               alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: Colors.black,
-                border: Border.all(color: color, width: 3),
-              ),
+              decoration: BoxDecoration(color: Colors.black, border: Border.all(color: color, width: 3)),
               child: art,
             ),
             const SizedBox(width: 12),

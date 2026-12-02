@@ -17,12 +17,19 @@ const Map<String, String> kPhotos = {
 
 const List<double> _hues = [340, 200, 30, 150, 265, 15, 180];
 
-final List<Person> kPeople = [for (var i = 0; i < kPeopleRaw.length; i++) _parsePerson(kPeopleRaw[i], i)];
+final List<Person> kPeople = [
+  for (var i = 0; i < kPeopleRaw.length; i++) _parsePerson(kPeopleRaw[i], i),
+];
 
 Person _parsePerson(String raw, int i) {
   final m = RegExp(r'^(.*?)\s*\((.*)\)$').firstMatch(raw);
   final name = m?.group(1) ?? raw;
-  return Person(name: name, school: m?.group(2) ?? '', hue: _hues[i % _hues.length], photo: kPhotos[name]);
+  return Person(
+    name: name,
+    school: m?.group(2) ?? '',
+    hue: _hues[i % _hues.length],
+    photo: kPhotos[name],
+  );
 }
 
 /// Toutes les journées du planning, triées.

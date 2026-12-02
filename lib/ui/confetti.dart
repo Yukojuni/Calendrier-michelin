@@ -17,18 +17,20 @@ class ConfettiLayer extends StatefulWidget {
 
 class _Particle {
   _Particle(Random r, Size s)
-    : x = s.width / 2 + (r.nextDouble() - .5) * 120,
-      y = s.height * .45,
-      vx = (r.nextDouble() - .5) * 16,
-      vy = -r.nextDouble() * 16 - 6,
-      rot = r.nextDouble() * pi,
-      vr = (r.nextDouble() - .5) * .4,
-      w = 6 + r.nextDouble() * 6,
-      h = 8 + r.nextDouble() * 8,
-      color = _colors[r.nextInt(_colors.length)],
-      tire = r.nextDouble() < .08;
+      : x = s.width / 2 + (r.nextDouble() - .5) * 120,
+        y = s.height * .45,
+        vx = (r.nextDouble() - .5) * 16,
+        vy = -r.nextDouble() * 16 - 6,
+        rot = r.nextDouble() * pi,
+        vr = (r.nextDouble() - .5) * .4,
+        w = 6 + r.nextDouble() * 6,
+        h = 8 + r.nextDouble() * 8,
+        color = _colors[r.nextInt(_colors.length)],
+        tire = r.nextDouble() < .08;
 
-  static const _colors = [Color(0xFFD93A2B), Color(0xFFF2B544), Color(0xFFFFF4E2), Color(0xFF4CAF7A), Color(0xFFC8321F), Color(0xFF2E6B4F)];
+  static const _colors = [
+    Color(0xFFD93A2B), Color(0xFFF2B544), Color(0xFFFFF4E2), Color(0xFF4CAF7A), Color(0xFFC8321F), Color(0xFF2E6B4F),
+  ];
   double x, y, vx, vy, rot, vr;
   final double w, h;
   final Color color;

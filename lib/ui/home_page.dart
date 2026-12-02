@@ -76,17 +76,11 @@ class _HomePageState extends State<HomePage> {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              NoelHero(
-                                state: s,
-                                onAdvent: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AdventPage(state: s))),
-                              ),
+                              NoelHero(state: s, onAdvent: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AdventPage(state: s)))),
                               const SizedBox(height: 20),
-                              if (_quentin != null)
-                                pair(QuentinCard(state: s, info: _quentin), MePanel(state: s), fa: 16, fb: 9)
-                              else
-                                MePanel(state: s),
-                              const SizedBox(height: 20),
-                              ArcadeCard(state: s),
+                              if (_quentin != null) pair(QuentinCard(state: s, info: _quentin), MePanel(state: s), fa: 16, fb: 9) else MePanel(state: s),
+                        const SizedBox(height: 20),
+                        ArcadeCard(state: s),
                               const SizedBox(height: 26),
                               _MonthHeader(state: s),
                               const SizedBox(height: 6),
@@ -179,16 +173,9 @@ class _TopBar extends StatelessWidget {
                       ),
                     ),
                     if (!narrow) ...[
-                      Icon(
-                        Icons.circle,
-                        size: 8,
-                        color: state.offline ? const Color(0xFFE5484D) : (state.store.isShared ? Palette.cyan : Palette.yellow),
-                      ),
+                      Icon(Icons.circle, size: 8, color: state.offline ? const Color(0xFFE5484D) : (state.store.isShared ? Palette.cyan : Palette.yellow)),
                       const SizedBox(width: 6),
-                      Text(
-                        state.offline ? 'Connexion impossible à la base' : state.store.description,
-                        style: TextStyle(fontSize: 12, color: p.muted),
-                      ),
+                      Text(state.offline ? 'Connexion impossible à la base' : state.store.description, style: TextStyle(fontSize: 12, color: p.muted)),
                       const SizedBox(width: 12),
                     ],
                     PopupMenuButton<String>(
@@ -400,10 +387,7 @@ class _ActionBarState extends State<_ActionBar> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text('$n JOUR${n > 1 ? 'S' : ''} SÉLECTIONNÉ${n > 1 ? 'S' : ''}', style: display(19, color: fg)),
-        Text(
-          n > 1 ? '${fmtDay(sel.first)} → ${fmtDay(sel.last)}' : fmtDay(sel.first),
-          style: TextStyle(color: fg.withValues(alpha: .7), fontSize: 12),
-        ),
+        Text(n > 1 ? '${fmtDay(sel.first)} → ${fmtDay(sel.last)}' : fmtDay(sel.first), style: TextStyle(color: fg.withValues(alpha: .7), fontSize: 12)),
       ],
     );
     final note = SizedBox(
@@ -637,12 +621,7 @@ class _PeriodFormState extends State<_PeriodForm> {
             spacing: 6,
             runSpacing: 6,
             children: [
-              for (final (kind, color) in [
-                (AbsenceKind.conge, p.cge),
-                (AbsenceKind.tt, p.tt),
-                (AbsenceKind.ecole, p.eco),
-                (AbsenceKind.bureau, p.ent),
-              ])
+              for (final (kind, color) in [(AbsenceKind.conge, p.cge), (AbsenceKind.tt, p.tt), (AbsenceKind.ecole, p.eco), (AbsenceKind.bureau, p.ent)])
                 ChoiceChip(
                   label: _SegLabel(kind == AbsenceKind.bureau ? 'Bureau' : kind.label, color),
                   selected: _kind == kind,

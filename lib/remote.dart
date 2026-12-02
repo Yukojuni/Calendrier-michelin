@@ -25,8 +25,8 @@ class ApiException implements Exception {
 
 class ApiClient {
   ApiClient(Uri base, {http.Client? client})
-    : base = base.path.endsWith('/') ? base : base.replace(path: '${base.path}/'),
-      _http = client ?? http.Client();
+      : base = base.path.endsWith('/') ? base : base.replace(path: '${base.path}/'),
+        _http = client ?? http.Client();
 
   final Uri base;
   final http.Client _http;
@@ -124,7 +124,8 @@ class HttpAbsenceStore implements AbsenceStore {
     final body = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
     _version = body['version'] as String?;
     return {
-      for (final a in (body['items'] as List? ?? const []).map((item) => Absence.fromJson(Map<String, Object?>.from(item as Map))).nonNulls) a.id: a,
+      for (final a in (body['items'] as List? ?? const []).map((item) => Absence.fromJson(Map<String, Object?>.from(item as Map))).nonNulls)
+        a.id: a,
     };
   }
 
@@ -145,11 +146,16 @@ class HttpAbsenceStore implements AbsenceStore {
   }
 
   @override
-  Future<void> put(Absence absence) =>
-      _change((m) => m[absence.id] = absence, () => _api.send('PUT', 'absences/${Uri.encodeComponent(absence.id)}', absence.toJson()));
+  Future<void> put(Absence absence) => _change(
+        (m) => m[absence.id] = absence,
+        () => _api.send('PUT', 'absences/${Uri.encodeComponent(absence.id)}', absence.toJson()),
+      );
 
   @override
-  Future<void> remove(String id) => _change((m) => m.remove(id), () => _api.send('DELETE', 'absences/${Uri.encodeComponent(id)}'));
+  Future<void> remove(String id) => _change(
+        (m) => m.remove(id),
+        () => _api.send('DELETE', 'absences/${Uri.encodeComponent(id)}'),
+      );
 }
 
 class HttpScoreStore implements ScoreStore {
@@ -159,17 +165,17 @@ class HttpScoreStore implements ScoreStore {
   final Map<String, _Poll<Map<String, int>>> _polls = {};
 
   _Poll<Map<String, int>> _poll(String game) => _polls.putIfAbsent(
-    game,
-    () => _Poll(const Duration(seconds: 30), () async {
-      final res = await _api.get('scores', query: {'game': game});
-      if (res.statusCode != 200) throw ApiException(res.statusCode, 'Lecture des scores impossible');
-      final body = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
-      return {
-        for (final e in (body['scores'] as Map? ?? const {}).entries)
-          if (e.key is String && e.value is int) e.key as String: e.value as int,
-      };
-    }),
-  );
+        game,
+        () => _Poll(const Duration(seconds: 30), () async {
+          final res = await _api.get('scores', query: {'game': game});
+          if (res.statusCode != 200) throw ApiException(res.statusCode, 'Lecture des scores impossible');
+          final body = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+          return {
+            for (final e in (body['scores'] as Map? ?? const {}).entries)
+              if (e.key is String && e.value is int) e.key as String: e.value as int,
+          };
+        }),
+      );
 
   @override
   Stream<Map<String, int>> watch(String game) => _poll(game).watch();

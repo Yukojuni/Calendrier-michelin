@@ -62,14 +62,10 @@ class GuideApp extends StatelessWidget {
       supportedLocales: const [Locale('fr', 'FR')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       // Les confettis passent au-dessus de tout, boîtes de dialogue comprises.
-      builder: (context, child) => Stack(
-        children: [
-          ?child,
-          Positioned.fill(
-            child: IgnorePointer(child: ConfettiLayer(trigger: state.confetti)),
-          ),
-        ],
-      ),
+      builder: (context, child) => Stack(children: [
+        ?child,
+        Positioned.fill(child: IgnorePointer(child: ConfettiLayer(trigger: state.confetti))),
+      ]),
       home: HomePage(state: state),
     );
   }
