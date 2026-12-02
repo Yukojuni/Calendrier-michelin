@@ -12,7 +12,8 @@ import '../theme.dart';
 import 'overview.dart';
 import 'planning_grid.dart';
 import 'quentin_card.dart';
-import 'vice_hero.dart';
+import 'noel_hero.dart';
+import '../advent/advent_page.dart';
 import 'widgets.dart';
 
 String fmtDay(String iso) => DateFormat('EEE d MMM').format(parseIso(iso)).replaceAll('.', '');
@@ -29,15 +30,6 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final _quentin = QuentinInfo.compute();
   final _gridKey = GlobalKey();
-
-  void _goToPlanning() {
-    s.goToday();
-    final ctx = _gridKey.currentContext;
-    if (ctx != null) {
-      Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 500), curve: Curves.easeOutCubic, alignment: .1);
-    }
-    if (s.meIndex < 0) _toast("Choisis d'abord qui tu es, en haut à droite");
-  }
 
   AppState get s => widget.state;
 
@@ -84,7 +76,7 @@ class _HomePageState extends State<HomePage> {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              TodayHero(state: s, onMission: _goToPlanning),
+                              NoelHero(state: s, onAdvent: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AdventPage(state: s)))),
                               const SizedBox(height: 20),
                               if (_quentin != null) pair(QuentinCard(state: s, info: _quentin), MePanel(state: s), fa: 16, fb: 9) else MePanel(state: s),
                         const SizedBox(height: 20),
@@ -168,12 +160,12 @@ class _TopBar extends StatelessWidget {
                           TextSpan(
                             children: [
                               TextSpan(
-                                text: 'GUIDE DES ',
+                                text: 'Guide des ',
                                 style: display(narrow ? 19 : 22, color: p.ink),
                               ),
                               TextSpan(
-                                text: 'CONGÉS',
-                                style: display(narrow ? 19 : 22, color: Palette.pink),
+                                text: 'congés',
+                                style: display(narrow ? 19 : 22, color: Palette.gold),
                               ),
                             ],
                           ),
@@ -288,7 +280,7 @@ class _MonthHeader extends StatelessWidget {
     );
     final narrow = MediaQuery.of(context).size.width < 480;
     final heading = Text(
-      title.toUpperCase(),
+      title,
       style: display(narrow ? 30 : 36, color: p.ink),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -381,7 +373,7 @@ class _ActionBarState extends State<_ActionBar> {
       onPressed: _busy ? null : () => _commit(kind),
       style: FilledButton.styleFrom(
         backgroundColor: color,
-        foregroundColor: fg,
+        foregroundColor: color == Palette.pink ? Palette.cream : fg,
         minimumSize: const Size(0, 44),
         padding: const EdgeInsets.symmetric(horizontal: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

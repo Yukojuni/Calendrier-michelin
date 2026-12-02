@@ -45,12 +45,14 @@ class ArcadeCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12,
+            runSpacing: 2,
             children: [
-              Expanded(
-                child: Text("SALLE D'ARCADE", style: display(26, color: context.pal.ink)),
-              ),
-              Text('Pause café', style: neon(24, color: Palette.pink)),
+              Text("Salle d'arcade", style: display(26, color: context.pal.ink)),
+              Text('Pause café', style: neon(24)),
             ],
           ),
           const SizedBox(height: 4),

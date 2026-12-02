@@ -1,5 +1,5 @@
-/// Style « Vice » : nuit violette, coucher de soleil rose-orange, néon cyan.
-/// Un seul thème sombre, le même quel que soit le réglage du téléphone.
+/// Style « Noël » : vert sapin, crème, rouge et doré, neige et boules qui se balancent.
+/// Un seul thème, le même quel que soit le réglage du téléphone.
 library;
 
 import 'package:flutter/material.dart';
@@ -25,45 +25,56 @@ class Palette extends ThemeExtension<Palette> {
   });
 
   // Couleurs de l'univers.
-  static const night = Color(0xFF140A26);
-  static const nightDeep = Color(0xFF0B0516);
-  static const plum = Color(0xFF2A1450);
-  static const pink = Color(0xFFFF4FA3);
-  static const orange = Color(0xFFFF9A3C);
-  static const yellow = Color(0xFFFFD95A);
-  static const cyan = Color(0xFF39E5FF);
-  static const violet = Color(0xFFA98BFF);
-  static const paper = Color(0xFFF3E3C3);
+  static const night = Color(0xFF0E3B2C); // vert sapin
+  static const nightDeep = Color(0xFF082519); // vert nuit
+  static const plum = Color(0xFF13452F);
+  static const pine = Color(0xFF2E6B4F); // filets et bordures
+  static const cream = Color(0xFFFFF4E2);
+  static const creamDim = Color(0xFFEFE3CB);
+  static const cocoa = Color(0xFF141413); // texte sur crème
+  static const red = Color(0xFFD93A2B);
+  static const redDeep = Color(0xFFC8321F);
+  static const gold = Color(0xFFF2B544);
+  static const mint = Color(0xFF4CAF7A);
+
+  // Noms historiques, reliés aux couleurs de Noël (utilisés par les jeux).
+  static const pink = red;
+  static const orange = Color(0xFFE8833A);
+  static const yellow = gold;
+  static const cyan = Color(0xFF7FD1A5);
+  static const violet = Color(0xFFB9A6F2);
+  static const paper = cream;
   static const paperInk = Color(0xFF2A1A0E);
 
   /// Accent des badges (jour courant, toute l'équipe au bureau…).
-  static const accent = yellow;
+  static const accent = gold;
   static const accentInk = night;
   static const navy = night;
 
   final Color bg, surface, sunk, ink, muted, line, meRow, sel, todayCol;
   final Color ent, eco, cge, tt, fer;
 
-  static const vice = Palette(
+  static const noel = Palette(
     bg: night,
-    surface: Color(0xFF1C0E33),
+    surface: nightDeep,
     sunk: plum,
-    ink: Color(0xFFFFF4FA),
-    muted: Color(0xFFC9B8E6),
-    line: Color(0xFF34244F),
-    meRow: Color(0x1FFFD95A),
-    sel: Color(0xFFFFF4FA),
-    todayCol: Color(0x14FFD95A),
-    ent: cyan,
-    eco: orange,
-    cge: pink,
-    tt: violet,
-    fer: Color(0xFF4A3A68),
+    ink: cream,
+    muted: Color(0xFFCFC4AE),
+    line: pine,
+    meRow: Color(0x26F2B544),
+    sel: cream,
+    todayCol: Color(0x14FFF4E2),
+    ent: mint,
+    eco: gold,
+    cge: red,
+    tt: cream,
+    fer: red,
   );
 
   // Les anciens noms pointent vers le même thème.
-  static const light = vice;
-  static const dark = vice;
+  static const light = noel;
+  static const dark = noel;
+  static const vice = noel;
 
   /// Couleur d'un statut du planning.
   Color status(String code) => switch (code) {
@@ -86,46 +97,45 @@ extension PaletteX on BuildContext {
   Palette get pal => Theme.of(this).extension<Palette>()!;
 }
 
-/// Titres : capitales condensées.
+/// Titres : lettres rondes et grasses.
 TextStyle display(double size, {FontWeight weight = FontWeight.w400, Color? color}) =>
-    GoogleFonts.anton(fontSize: size, color: color, height: 1.1, letterSpacing: size > 20 ? 1 : .5);
+    GoogleFonts.bagelFatOne(fontSize: size, color: color, height: 1.05);
 
-/// Écriture néon (« Aujourd'hui », « Courage… »).
-TextStyle neon(double size, {Color color = Palette.cyan}) => GoogleFonts.yellowtail(
-      fontSize: size,
-      color: color,
-      height: 1,
-      shadows: [Shadow(color: color.withValues(alpha: .7), blurRadius: 12)],
-    );
+/// Petite phrase mise en avant (ancienne écriture néon), en doré.
+TextStyle neon(double size, {Color color = Palette.gold}) => GoogleFonts.bagelFatOne(fontSize: size * .8, color: color, height: 1.1);
+
+/// Petit libellé en capitales espacées.
+TextStyle label(double size, {Color color = Palette.gold}) =>
+    GoogleFonts.dmSans(fontSize: size, fontWeight: FontWeight.w700, letterSpacing: size * .08, color: color);
 
 ThemeData buildTheme([Brightness _ = Brightness.dark]) {
-  const p = Palette.vice;
+  const p = Palette.noel;
   final base = ThemeData(
     brightness: Brightness.dark,
     useMaterial3: true,
     colorScheme: ColorScheme.fromSeed(
-      seedColor: Palette.pink,
+      seedColor: Palette.red,
       brightness: Brightness.dark,
       surface: p.surface,
-      primary: Palette.pink,
+      primary: Palette.gold,
       onPrimary: Palette.night,
-      secondary: Palette.cyan,
+      secondary: Palette.red,
     ),
     scaffoldBackgroundColor: p.bg,
     extensions: const [p],
   );
   return base.copyWith(
-    textTheme: GoogleFonts.interTextTheme(base.textTheme).apply(bodyColor: p.ink, displayColor: p.ink),
+    textTheme: GoogleFonts.dmSansTextTheme(base.textTheme).apply(bodyColor: p.ink, displayColor: p.ink),
     dividerColor: p.line,
     tooltipTheme: TooltipThemeData(
-      decoration: BoxDecoration(color: p.ink, borderRadius: BorderRadius.circular(8)),
-      textStyle: const TextStyle(color: Palette.night, fontSize: 12.5),
+      decoration: BoxDecoration(color: Palette.cream, borderRadius: BorderRadius.circular(8)),
+      textStyle: const TextStyle(color: Palette.cocoa, fontSize: 12.5),
       waitDuration: const Duration(milliseconds: 250),
     ),
-    snackBarTheme: SnackBarThemeData(
+    snackBarTheme: const SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      backgroundColor: p.ink,
-      contentTextStyle: const TextStyle(color: Palette.night, fontWeight: FontWeight.w700),
+      backgroundColor: Palette.cream,
+      contentTextStyle: TextStyle(color: Palette.cocoa, fontWeight: FontWeight.w700),
       width: 420,
     ),
     chipTheme: ChipThemeData(

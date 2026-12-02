@@ -29,7 +29,7 @@ class _Particle {
         tire = r.nextDouble() < .08;
 
   static const _colors = [
-    Color(0xFFFCE500), Color(0xFF2FB67C), Color(0xFFA996F2), Color(0xFFF29BB8), Color(0xFFC9D8F2), Color(0xFFF7C66B),
+    Color(0xFFD93A2B), Color(0xFFF2B544), Color(0xFFFFF4E2), Color(0xFF4CAF7A), Color(0xFFC8321F), Color(0xFF2E6B4F),
   ];
   double x, y, vx, vy, rot, vr;
   final double w, h;
@@ -102,8 +102,15 @@ class _ConfettiPainter extends CustomPainter {
       canvas.translate(p.x, p.y);
       canvas.rotate(p.rot);
       if (p.tire) {
-        canvas.drawCircle(Offset.zero, 9, paint..color = const Color(0xFF101A33));
-        canvas.drawCircle(Offset.zero, 4.5, paint..color = const Color(0xFFFCE500));
+        // Flocon : trois branches croisées.
+        final flake = Paint()
+          ..color = const Color(0xFFFFF4E2)
+          ..strokeWidth = 2
+          ..strokeCap = StrokeCap.round;
+        for (var k = 0; k < 3; k++) {
+          canvas.drawLine(const Offset(-7, 0), const Offset(7, 0), flake);
+          canvas.rotate(pi / 3);
+        }
       } else {
         canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: p.w, height: p.h), paint..color = p.color);
       }
