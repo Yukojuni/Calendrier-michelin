@@ -58,11 +58,11 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final scores = LocalScoreStore(prefs);
-    expect(await scores.submit(Games.race, 'Lucas', 120), isTrue);
-    expect(await scores.submit(Games.race, 'Lucas', 80), isFalse);
-    expect(await scores.submit(Games.race, 'Tom', 300), isTrue);
-    expect(await LocalScoreStore(prefs).watch(Games.race).first, {'Lucas': 120, 'Tom': 300});
-    expect(await scores.watch(Games.catchQuentin).first, isEmpty);
+    expect(await scores.submit(Games.stack, 'Lucas', 120), isTrue);
+    expect(await scores.submit(Games.stack, 'Lucas', 80), isFalse);
+    expect(await scores.submit(Games.stack, 'Tom', 300), isTrue);
+    expect(await LocalScoreStore(prefs).watch(Games.stack).first, {'Lucas': 120, 'Tom': 300});
+    expect(await scores.watch(Games.squash).first, isEmpty);
   });
 
   test('les jours consécutifs sont regroupés', () {

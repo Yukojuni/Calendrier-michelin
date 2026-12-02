@@ -156,12 +156,12 @@ class _GameOverPanelState extends State<GameOverPanel> {
             const SizedBox(height: 10),
             Text(px(widget.rank.toUpperCase()), textAlign: TextAlign.center, style: pixelTitle(11)),
             const SizedBox(height: 8),
-            Text(widget.detail, textAlign: TextAlign.center, style: pixelBody(20, color: const Color(0xFFC9B8E6))),
+            Text(widget.detail, textAlign: TextAlign.center, style: pixelBody(20, color: const Color(0xFFCFC4AE))),
             if (widget.epilogue != null) ...[
               const SizedBox(height: 10),
               Container(
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(border: Border.all(color: const Color(0xFF4A3A68), width: 3)),
+                decoration: BoxDecoration(border: Border.all(color: const Color(0xFF2E6B4F), width: 3)),
                 child: Text(widget.epilogue!, textAlign: TextAlign.center, style: pixelBody(21, color: Palette.yellow)),
               ),
             ],
@@ -181,7 +181,7 @@ class _GameOverPanelState extends State<GameOverPanel> {
             _Leaderboard(state: widget.state, game: widget.game),
             const SizedBox(height: 16),
             Row(children: [
-              Expanded(child: PixelButton(label: 'QUITTER', color: const Color(0xFF9A8CB8), onPressed: () => Navigator.of(context).maybePop())),
+              Expanded(child: PixelButton(label: 'QUITTER', color: const Color(0xFF6E8F7C), onPressed: () => Navigator.of(context).maybePop())),
               const SizedBox(width: 10),
               Expanded(flex: 2, child: PixelButton(label: 'REJOUER', autofocus: true, onPressed: widget.onReplay)),
             ]),
@@ -210,7 +210,7 @@ class _Leaderboard extends StatelessWidget {
               Text('HIGH SCORES', textAlign: TextAlign.center, style: pixelTitle(10, color: Palette.cyan)),
               const SizedBox(height: 8),
               if (entries.isEmpty)
-                Text("Personne n'a encore joué. Premier record à prendre !", textAlign: TextAlign.center, style: pixelBody(19, color: const Color(0xFFC9B8E6))),
+                Text("Personne n'a encore joué. Premier record à prendre !", textAlign: TextAlign.center, style: pixelBody(19, color: const Color(0xFFCFC4AE))),
               for (var k = 0; k < entries.length && k < 7; k++)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 3),

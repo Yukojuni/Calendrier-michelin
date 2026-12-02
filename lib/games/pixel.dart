@@ -308,6 +308,28 @@ Sprite lookSprite(Look look) {
 /// Couronne posée au-dessus d'un personnage (Quentin doré).
 const crownSprite = Sprite(['.y..y..y.', '.yy.y.yy.', 'yyyyyyyyy', 'yrryyyrry', 'yyyyyyyyy'], {'y': Palette.yellow, 'r': Palette.pink});
 
+/// Bonnet de Père Noël (12 × 7), posé sur la tête d'un personnage.
+const santaHatSprite = Sprite([
+  '.........ww.',
+  '.......rrww.',
+  '.....rrrr...',
+  '...rrrrrr...',
+  '..rrrrrrrr..',
+  'wwwwwwwwwwww',
+  'wwwwwwwwwwww',
+], {'r': Palette.red, 'w': Palette.cream});
+
+/// Bonnet de lutin (12 × 7), pour les collègues.
+const elfHatSprite = Sprite([
+  '..........y.',
+  '........gg..',
+  '......gggg..',
+  '....gggggg..',
+  '..gggggggg..',
+  'yyyyyyyyyyyy',
+  'yyyyyyyyyyyy',
+], {'g': Palette.mint, 'y': Palette.gold});
+
 /// Avatar pixel d'une personne, affiché net à n'importe quelle taille.
 class PixelAvatar extends StatelessWidget {
   const PixelAvatar(this.name, {super.key, required this.size, this.background});

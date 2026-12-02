@@ -16,7 +16,7 @@ import type { Config } from "@netlify/functions";
 
 export const PEOPLE = ["Opaline", "Jenny", "Samuel", "Lucas", "Tom", "Romain", "Quentin"];
 export const KINDS = ["conge", "tt", "bureau", "ecole"];
-export const GAMES = ["attrape-quentin", "route-des-conges"];
+export const GAMES = ["ecrase-quentin", "pile-de-cadeaux", "attrape-quentin", "route-des-conges"];
 
 export interface Absence {
   id: string;

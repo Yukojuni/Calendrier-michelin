@@ -6,11 +6,11 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../theme.dart';
 import '../ui/widgets.dart';
-import 'catch_quentin.dart';
-import 'lane_race.dart';
+import 'gift_stack.dart';
 import 'lore.dart';
 import 'pixel.dart';
 import 'score_store.dart';
+import 'squash_quentin.dart';
 
 class ArcadeCard extends StatelessWidget {
   const ArcadeCard({super.key, required this.state});
@@ -24,21 +24,21 @@ class ArcadeCard extends StatelessWidget {
     final tiles = [
       _GameTile(
         state: state,
-        game: Games.catchQuentin,
-        title: 'ATTRAPE QUENTIN',
-        pitch: 'Sors-le de la salle de sieste avant la fin du chrono.',
-        color: Palette.cyan,
-        art: const PixelAvatar('Quentin', size: 40),
-        onTap: () => _open(context, CatchQuentinGame(state: state)),
+        game: Games.squash,
+        title: 'ÉCRASE QUENTIN',
+        pitch: 'Il dort dans les paquets cadeaux. Écrase-le dès qu\'il sort la tête.',
+        color: Palette.red,
+        art: CustomPaint(size: const Size(40, 48), painter: _HatPainter()),
+        onTap: () => _open(context, SquashQuentinGame(state: state)),
       ),
       _GameTile(
         state: state,
-        game: Games.race,
-        title: 'ROUTE DES CONGÉS',
-        pitch: 'Esquive les réunions, ramasse les jours de congé.',
-        color: Palette.pink,
-        art: CustomPaint(size: const Size(32, 36), painter: _SpritePainter(carSprite(kLooks[state.me]))),
-        onTap: () => _open(context, LaneRaceGame(state: state)),
+        game: Games.stack,
+        title: 'LA PILE DE CADEAUX',
+        pitch: 'Empile les paquets sur Quentin endormi. Le plus haut possible.',
+        color: Palette.gold,
+        art: CustomPaint(size: const Size(40, 40), painter: _SpritePainter(_giftIcon)),
+        onTap: () => _open(context, GiftStackGame(state: state)),
       ),
     ];
     return Panel(
@@ -52,11 +52,11 @@ class ArcadeCard extends StatelessWidget {
             runSpacing: 2,
             children: [
               Text("Salle d'arcade", style: display(26, color: context.pal.ink)),
-              Text('Pause café', style: neon(24)),
+              Text('Édition Noël', style: neon(24)),
             ],
           ),
           const SizedBox(height: 4),
-          Text("Deux mini-jeux, une histoire, un classement d'équipe.", style: TextStyle(color: context.pal.muted, fontSize: 13)),
+          Text("Deux mini-jeux de Noël, une histoire, un classement d'équipe.", style: TextStyle(color: context.pal.muted, fontSize: 13)),
           const SizedBox(height: 14),
           LayoutBuilder(
             builder: (context, c) {
@@ -125,7 +125,7 @@ class _GameTile extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          color: Color.alphaBlend(color.withValues(alpha: .1), Palette.night),
+          color: Color.alphaBlend(color.withValues(alpha: .12), Palette.nightDeep),
           border: Border.all(color: color.withValues(alpha: .7), width: 1.5),
           boxShadow: [BoxShadow(color: color.withValues(alpha: .2), blurRadius: 18)],
         ),
@@ -135,7 +135,10 @@ class _GameTile extends StatelessWidget {
               width: 56,
               height: 56,
               alignment: Alignment.center,
-              decoration: BoxDecoration(color: Colors.black, border: Border.all(color: color, width: 3)),
+              decoration: BoxDecoration(
+                color: Palette.nightDeep,
+                border: Border.all(color: color, width: 3),
+              ),
               child: art,
             ),
             const SizedBox(width: 12),
@@ -143,7 +146,7 @@ class _GameTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: display(20, color: Colors.white)),
+                  Text(title, style: display(20, color: Palette.cream)),
                   Text(pitch, style: TextStyle(fontSize: 12.5, color: context.pal.muted, height: 1.3)),
                   const SizedBox(height: 4),
                   StreamBuilder<Map<String, int>>(
@@ -181,3 +184,34 @@ class _SpritePainter extends CustomPainter {
   @override
   bool shouldRepaint(_SpritePainter old) => false;
 }
+
+/// Quentin en bonnet de Père Noël, pour la vignette du jeu.
+class _HatPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final unit = size.width / 16;
+    personSprite('Quentin').paint(canvas, Offset(0, 4 * unit), unit);
+    santaHatSprite.paint(canvas, Offset(2 * unit, 0), unit);
+  }
+
+  @override
+  bool shouldRepaint(_HatPainter old) => false;
+}
+
+const _giftIcon = Sprite(
+  [
+    '...rr....rr...',
+    '..r..r..r..r..',
+    '...rr.rr.rr...',
+    'GGGGGGrrGGGGGG',
+    'GGGGGGrrGGGGGG',
+    'ggggggrrgggggg',
+    '.CCCCCrrCCCCC.',
+    '.CCCCCrrCCCCC.',
+    '.rrrrrrrrrrrr.',
+    '.CCCCCrrCCCCC.',
+    '.CCCCCrrCCCCC.',
+    '.ccccccccccccc',
+  ],
+  {'r': Palette.gold, 'G': Palette.red, 'g': Color(0xFF9E2418), 'C': Palette.red, 'c': Color(0xFF9E2418)},
+);

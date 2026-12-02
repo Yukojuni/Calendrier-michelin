@@ -81,7 +81,7 @@ class _CharacterCard extends StatelessWidget {
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Container(
             padding: const EdgeInsets.all(4),
-            color: const Color(0xFF2A1450),
+            color: const Color(0xFF13452F),
             child: PixelAvatar(name, size: 64),
           ),
           const SizedBox(width: 10),
@@ -90,7 +90,7 @@ class _CharacterCard extends StatelessWidget {
               Text(px(name.toUpperCase()), style: pixelTitle(11, color: Palette.yellow)),
               const SizedBox(height: 4),
               Text(px(bio.title.toUpperCase()), style: pixelTitle(7, color: Palette.pink)),
-              Text(school, style: pixelBody(17, color: const Color(0xFFC9B8E6))),
+              Text(school, style: pixelBody(17, color: const Color(0xFFCFC4AE))),
               const SizedBox(height: 4),
               Text(bio.text, style: pixelBody(18)),
               const SizedBox(height: 6),
@@ -118,7 +118,7 @@ class _Stat extends StatelessWidget {
           child: Row(children: [
             SizedBox(width: 92, child: Text(label, style: pixelTitle(6, color: Colors.white).copyWith(shadows: const []))),
             for (var k = 0; k < 5; k++)
-              Container(margin: const EdgeInsets.only(right: 2), width: 14, height: 8, color: k < value ? color : const Color(0xFF2A2440)),
+              Container(margin: const EdgeInsets.only(right: 2), width: 14, height: 8, color: k < value ? color : const Color(0xFF1C3A2C)),
           ]),
         ),
       );
@@ -137,52 +137,53 @@ class StoryLine {
 }
 
 const Map<String, List<StoryLine>> kStories = {
-  Games.catchQuentin: [
-    StoryLine('Michelin Roanne, 14 h 02. La salle de sieste affiche complet. Une seule personne dedans.'),
-    StoryLine("J'ai organisé le planning de tout le site. Il manque une seule case : où est Quentin ?", 'Jenny'),
-    StoryLine("On a croisé les données avec Lucas. Ses Excel de la prép n'ont pas bougé depuis le 2 novembre.", 'Tom'),
-    StoryLine('Oh, tranquille. Mais là il faut le sortir, c\'est le stagiaire le plus endormi du monde, je te jure.', 'Romain'),
-    StoryLine('Je ne dors pas. Je réfléchis. Les yeux fermés. Derrière la fenêtre du milieu.', 'Quentin'),
-    StoryLine("Ta mission : le réveiller et le raccompagner à la sortie. Tu as 30 secondes avant qu'il retrouve un coussin."),
+  Games.squash: [
+    StoryLine("Michelin Roanne, 23 décembre, 14 h 02. L'équipe emballe les cadeaux de fin d'année. Il en manque un : Quentin."),
+    StoryLine("J'ai compté les paquets. Il y en a neuf. J'en avais commandé huit.", 'Jenny'),
+    StoryLine("On a passé les paquets à l'IA. Verdict à 98 % : l'un d'eux ronfle.", 'Tom'),
+    StoryLine("Il dort dans les cadeaux, peuchère ! C'est le meilleur diable en boîte du monde.", 'Romain'),
+    StoryLine("C'est chaud, c'est calme, il y a du papier bulle. C'est ma nouvelle salle de sieste.", 'Quentin'),
+    StoryLine("Ta mission : l'écraser dès qu'il sort la tête d'un paquet. Mais pas les lutins qui emballent. Tu as 30 secondes."),
   ],
-  Games.race: [
-    StoryLine('Vendredi, 17 h 58, usine de Roanne. Ton congé commence à 18 h. La plage de Vice t\'attend.'),
-    StoryLine("Moi je pars avec mon mec. Je t'ai déjà parlé de mon mec ? Bref. Toi, roule.", 'Opaline'),
-    StoryLine('Une invitation vient de tomber : « Point rapide, 18 h 01, salle OV ».'),
-    StoryLine("Tranquille, c'est cinq minutes. Bon, peut-être une heure. Allez, file !", 'Romain'),
-    StoryLine("J'ai tout organisé : itinéraire, pauses, playlist. Évite juste les réunions, les exams et les mails.", 'Jenny'),
-    StoryLine('Ramasse tous les jours de congé sur la route. Le repos est un droit, camarade.', 'Lucas'),
+  Games.stack: [
+    StoryLine("24 décembre, 23 h 40. La hotte du Père Noël a craqué au-dessus de l'usine de Roanne. Des cadeaux partout."),
+    StoryLine("Pas de panique. J'ai un plan : on empile tout, le plus haut possible, et le traîneau ramasse au passage.", 'Jenny'),
+    StoryLine('Tout en bas, il faut une base solide, stable, qui ne bouge jamais.'),
+    StoryLine('Zzz... cinq minutes... Zzz...', 'Quentin'),
+    StoryLine("Parfait. Il ne bougera pas avant le 29 janvier. C'est le meilleur socle du monde.", 'Romain'),
+    StoryLine('Lâche chaque paquet pile sur le précédent. Ce qui dépasse tombe. Un paquet dans le vide, et tout est fini.'),
   ],
 };
 
-/// Messages radio pendant « Attrape Quentin », à ces secondes de jeu.
-const List<(double, String, String)> kCatchRadio = [
-  (8, 'Tom', 'Les données sont formelles : il repart vers la salle de sieste !'),
-  (16, 'Romain', 'Quentin doré ! Il a mis la couronne du pot de départ, peuchère !'),
-  (24, 'Samuel', "Je vois tout depuis mon petit bureau. Il vise l'ascenseur !"),
+/// Messages radio pendant « Écrase Quentin », à ces secondes de jeu.
+const List<(double, String, String)> kSquashRadio = [
+  (8, 'Samuel', "Depuis mon petit bureau, j'entends du papier cadeau qui ronfle."),
+  (16, 'Opaline', 'Quentin en bonnet de Père Noël ! Mon mec a le même. Je dis ça, je dis rien.'),
+  (24, 'Lucas', 'Le stagiaire refuse le travail ET la sortie du carton. Écrase, camarade !'),
 ];
 
-/// Panneaux de « Route des congés », à partir de ces scores.
-const List<(int, String)> kRaceSigns = [
-  (300, 'SORTIE USINE DE ROANNE'),
-  (800, 'ROCADE DES POINTS OV'),
-  (1500, 'AIRE DE SIESTE DE QUENTIN'),
-  (2500, 'VICE BEACH 2 KM'),
-  (4000, 'ODEUR DE CRÈME SOLAIRE'),
+/// Panneaux de « La Pile de Cadeaux », à partir de ces hauteurs.
+const List<(int, String)> kStackSigns = [
+  (8, 'HAUTEUR DU BUREAU DE SAMUEL'),
+  (16, "SAPIN DE L'ACCUEIL DÉPASSÉ"),
+  (25, "TOIT DE L'USINE DE ROANNE"),
+  (35, 'LE TRAÎNEAU VOUS VOIT'),
+  (50, 'ESPACE AÉRIEN DU PÈRE NOËL'),
+  (70, 'LA LUNE EST JALOUSE'),
 ];
 
-String catchEpilogue(int score) {
-  if (score >= 450) return 'Quentin a rendu son badge et son coussin. La prép respire. Le 29 janvier peut enfin arriver.';
-  if (score >= 250) return "Quentin est dehors. Il cherche déjà une salle de sieste dans le bâtiment d'en face.";
-  if (score >= 100) return "Quentin a été raccompagné jusqu'à l'accueil. Il est remonté faire une sieste « de récupération ».";
-  return 'Quentin s\'est rendormi en salle de sieste. Son Excel affiche toujours « Feuille1 ».';
+String squashEpilogue(int score) {
+  if (score >= 450) return 'Quentin est aplati, emballé et posé sous le sapin. Ouverture prévue le 29 janvier.';
+  if (score >= 250) return 'Quentin est retourné dans son carton. Il a percé un trou : pour respirer, et pour dormir.';
+  if (score >= 100) return "Quentin s'est échappé avec un rouleau de papier bulle. Il ronfle quelque part dans l'entrepôt.";
+  return 'Quentin dort dans le plus gros paquet. Le Père Noël l\'a livré par erreur à Clermont.';
 }
 
-String raceEpilogue(int score) {
-  if (score >= 3000) return 'Vice Beach. Pieds dans le sable. Ton message d\'absence répond à ta place.';
-  if (score >= 1500) return 'La mer est en vue. Jenny t\'a même réservé un transat.';
-  if (score >= 500) return "Tu as quitté Roanne. Opaline t'envoie une photo de son mec. Tu ne réponds pas.";
-  return 'Romain t\'a rattrapé au parking : « Cinq minutes, tranquille. » Deux heures plus tard, tu y es encore.';
+String stackEpilogue(int score) {
+  if (score >= 50) return 'Le traîneau a tout ramassé sans freiner. Le Père Noël veut te recruter. Quentin dort toujours.';
+  if (score >= 25) return "La pile dépasse le toit de l'usine. Jenny l'a ajoutée au planning. Quentin n'a rien senti.";
+  if (score >= 10) return 'Belle pile. Le Père Noël a dû se garer, mais il est passé. Quentin a ronflé plus fort.';
+  return 'Tout s\'est écroulé sur Quentin. Il a dit « cinq minutes » et s\'est rendormi.';
 }
 
 /// Vrai si l'histoire de ce jeu a déjà été vue sur cet appareil.
@@ -270,14 +271,14 @@ class _StoryOverlayState extends State<StoryOverlay> {
             const SizedBox(height: 8),
             Text(px(widget.title), textAlign: TextAlign.center, style: pixelTitle(14, color: Palette.yellow)),
             const SizedBox(height: 6),
-            Text('CHAPITRE ${_line + 1} / ${widget.lines.length}', style: pixelTitle(8, color: const Color(0xFF9A8CB8))),
+            Text('CHAPITRE ${_line + 1} / ${widget.lines.length}', style: pixelTitle(8, color: const Color(0xFF6E8F7C))),
             const Spacer(),
             if (speaker != null)
               Align(
                 alignment: Alignment.centerLeft,
                 child: Container(
                   padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(color: const Color(0xFF2A1450), border: Border.all(color: Palette.cyan, width: 3)),
+                  decoration: BoxDecoration(color: const Color(0xFF13452F), border: Border.all(color: Palette.cyan, width: 3)),
                   child: PixelAvatar(speaker, size: 72),
                 ),
               ),
@@ -288,7 +289,7 @@ class _StoryOverlayState extends State<StoryOverlay> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Text(
                   speaker == null ? 'NARRATEUR' : px('${speaker.toUpperCase()}${bio == null ? '' : ' · ${bio.title.toUpperCase()}'}'),
-                  style: pixelTitle(8, color: speaker == null ? const Color(0xFFC9B8E6) : Palette.cyan),
+                  style: pixelTitle(8, color: speaker == null ? const Color(0xFFCFC4AE) : Palette.cyan),
                 ),
                 const SizedBox(height: 8),
                 SizedBox(
@@ -304,7 +305,7 @@ class _StoryOverlayState extends State<StoryOverlay> {
             ),
             const SizedBox(height: 12),
             Row(children: [
-              Expanded(child: PixelButton(label: 'PASSER', color: const Color(0xFF9A8CB8), onPressed: widget.onDone)),
+              Expanded(child: PixelButton(label: 'PASSER', color: const Color(0xFF6E8F7C), onPressed: widget.onDone)),
               const SizedBox(width: 10),
               Expanded(flex: 2, child: PixelButton(label: 'SUITE', autofocus: true, onPressed: _next)),
             ]),

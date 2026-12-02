@@ -8,8 +8,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Identifiants des jeux.
 abstract final class Games {
-  static const catchQuentin = 'attrape-quentin';
-  static const race = 'route-des-conges';
+  static const squash = 'ecrase-quentin';
+  static const stack = 'pile-de-cadeaux';
 }
 
 abstract class ScoreStore {
