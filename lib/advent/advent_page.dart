@@ -86,7 +86,7 @@ class _AdventPageState extends State<AdventPage> {
                 ]),
                 const SizedBox(height: 10),
                 const Text(
-                  'Une case par jour. Chacune lit le planning : qui est au bureau, à l\'école, en télétravail ou en congé. Et en tire une conclusion.',
+                  'Une case par jour. Chacune lit le planning : qui est au bureau, à l\'école, en télétravail ou en congé. Et désigne qui régale l'équipe pour de vrai : café, dessert, croissants…',
                   style: TextStyle(fontSize: 15, height: 1.45, color: Color(0xFFE6DCC8)),
                 ),
                 const SizedBox(height: 18),
@@ -298,13 +298,19 @@ Future<void> showAdventCase(BuildContext context, AppState state, int day) {
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('CADEAU DU JOUR', style: label(11.5, color: Palette.redDeep)),
+                  Text('LE VRAI CADEAU DU JOUR', style: label(11.5, color: Palette.redDeep)),
                   Text(adventLabel(day), style: const TextStyle(fontSize: 13, color: Color(0xFF5A4A35))),
                 ]),
               ),
             ]),
             const SizedBox(height: 12),
-            Text(c.gift, style: display(28, color: Palette.cocoa)),
+            Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+              if (kPeople.where((p) => p.name == c.giver).firstOrNull case final p?) ...[
+                SantaAvatar(p, size: 54),
+                const SizedBox(width: 12),
+              ],
+              Expanded(child: Text('${c.gift}.', style: display(24, color: Palette.cocoa))),
+            ]),
             const SizedBox(height: 10),
             Text(c.text, style: const TextStyle(fontSize: 15.5, height: 1.45, color: Color(0xFF3A3226))),
             if (c.office.isNotEmpty) ...[

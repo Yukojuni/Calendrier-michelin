@@ -147,6 +147,26 @@ class _TodayCard extends StatelessWidget {
             child: Text(capitalize(bubble), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Palette.cream, height: 1.3)),
           ),
         ),
+        if (!ferie && advent != null && advent.giver != null) ...[
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+            decoration: BoxDecoration(
+              color: Palette.gold,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Row(children: [
+              const Icon(Icons.coffee_rounded, color: Palette.night, size: 22),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(isToday ? "QUI RÉGALE AUJOURD'HUI" : 'QUI RÉGALE', style: label(10.5, color: Palette.night)),
+                  Text('${advent.gift}.', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Palette.night, height: 1.3)),
+                ]),
+              ),
+            ]),
+          ),
+        ],
       ]),
     );
   }

@@ -15,6 +15,19 @@ void main() {
     expect(adventCase(23, const {}).office.length, 7);
   });
 
+  test('chaque jour ouvré, une personne présente régale', () {
+    final givers = <String>{};
+    for (var d = 1; d <= 23; d++) {
+      final c = adventCase(d, const {});
+      if (c.weekend || c.office.isEmpty) continue;
+      expect(c.office, contains(c.giver), reason: 'jour $d');
+      givers.add(c.giver!);
+    }
+    // Le tour de rôle fait passer tout le monde à la caisse.
+    expect(givers.length, greaterThanOrEqualTo(5));
+    expect(adventCase(24, const {}).gift, contains('chacun'));
+  });
+
   test('jour de décembre', () {
     expect(adventToday(DateTime(2026, 11, 30)), 0);
     expect(adventToday(DateTime(2026, 12, 2)), 2);
