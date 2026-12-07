@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../advent/advent.dart';
+import '../advent/advent_page.dart' show adventLabel;
 import '../app_state.dart';
 import '../planning.dart';
 import '../theme.dart';
@@ -162,6 +163,11 @@ class _TodayCard extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(isToday ? "QUI RÉGALE AUJOURD'HUI" : 'QUI RÉGALE', style: label(10.5, color: Palette.night)),
                   Text('${advent.gift}.', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Palette.night, height: 1.3)),
+                  if (adventNextTreat(advent.day, state.overrides) case final next?) ...[
+                    const SizedBox(height: 6),
+                    Text('À PRÉVOIR POUR ${adventLabel(next.day).toUpperCase()}', style: label(10.5, color: Palette.night)),
+                    Text('${next.gift}.', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Palette.night, height: 1.3)),
+                  ],
                 ]),
               ),
             ]),

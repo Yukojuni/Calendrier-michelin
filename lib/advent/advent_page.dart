@@ -275,6 +275,7 @@ class _DashedBorder extends CustomPainter {
 /// Fiche d'une case ouverte.
 Future<void> showAdventCase(BuildContext context, AppState state, int day) {
   final c = adventCase(day, state.overrides);
+  final next = adventNextTreat(day, state.overrides);
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -311,6 +312,10 @@ Future<void> showAdventCase(BuildContext context, AppState state, int day) {
               ],
               Expanded(child: Text('${c.gift}.', style: display(24, color: Palette.cocoa))),
             ]),
+            if (next != null) ...[
+              const SizedBox(height: 12),
+              _PlanAhead(next: next),
+            ],
             const SizedBox(height: 10),
             Text(c.text, style: const TextStyle(fontSize: 15.5, height: 1.45, color: Color(0xFF3A3226))),
             if (c.office.isNotEmpty) ...[
@@ -361,4 +366,27 @@ Future<void> showAdventCase(BuildContext context, AppState state, int day) {
       ),
     ),
   );
+}
+
+/// Encadré « à prévoir » : la prochaine tournée, annoncée à l'avance.
+class _PlanAhead extends StatelessWidget {
+  const _PlanAhead({required this.next});
+
+  final AdventCase next;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+        decoration: BoxDecoration(color: Palette.gold, borderRadius: BorderRadius.circular(16)),
+        child: Row(children: [
+          const Icon(Icons.shopping_basket_rounded, color: Palette.night, size: 22),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('À PRÉVOIR POUR ${adventLabel(next.day).toUpperCase()}', style: label(10.5, color: Palette.night)),
+              Text('${next.gift}.', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Palette.night, height: 1.3)),
+            ]),
+          ),
+        ]),
+      );
 }

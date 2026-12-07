@@ -268,3 +268,13 @@ List<String> _office(String date, Map<String, Absence> overrides) => [
   }
   return result;
 }
+
+/// Prochaine tournée après le jour [day] (jour ouvré suivant avec quelqu'un au
+/// bureau), pour que la personne concernée puisse la prévoir la veille.
+AdventCase? adventNextTreat(int day, Map<String, Absence> overrides) {
+  for (var d = day + 1; d <= 24; d++) {
+    final c = adventCase(d, overrides);
+    if (c.giver != null) return c;
+  }
+  return null;
+}

@@ -28,6 +28,14 @@ void main() {
     expect(adventCase(24, const {}).gift, contains('chacun'));
   });
 
+  test('la tournée suivante est annoncée la veille', () {
+    // Vendredi 11 : on annonce celle du lundi 14.
+    final next = adventNextTreat(11, const {});
+    expect(next?.day, 14);
+    expect(next?.giver, adventCase(14, const {}).giver);
+    expect(adventNextTreat(24, const {}), isNull);
+  });
+
   test('jour de décembre', () {
     expect(adventToday(DateTime(2026, 11, 30)), 0);
     expect(adventToday(DateTime(2026, 12, 2)), 2);
