@@ -86,7 +86,7 @@ class _AdventPageState extends State<AdventPage> {
                 ]),
                 const SizedBox(height: 10),
                 const Text(
-                  'Une case par jour. Chacune lit le planning : qui est au bureau, à l\'école, en télétravail ou en congé. Et désigne qui régale l'équipe pour de vrai : café, dessert, croissants…',
+                  'Une case par jour. Chacune lit le planning : qui est au bureau, à l\'école, en télétravail ou en congé. Et désigne qui régale l\'équipe pour de vrai : café, dessert, croissants…',
                   style: TextStyle(fontSize: 15, height: 1.45, color: Color(0xFFE6DCC8)),
                 ),
                 const SizedBox(height: 18),
